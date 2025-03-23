@@ -33,4 +33,4 @@ J'installe Fail2ban ```sudo apt install fail2ban```, je copie la configuration `
 Indiquez si cette étape est mise en place, et documentez vos commandes.  
 ## 3.  Prise en main du VPS
 
-Indiquez sur quel VPS un site web a été déployé. 
+J'ai crée une image puis j'ai lancé un container depuis celle-ci sur le port 80 en le nommant mon-site ```docker run -d -p 80:80 --name mon-site nginx-custom```, j'ai pu avoir l'adresse de mon VPS grâce a ```ipaddr``` et je vois bien ma page sur un navigateur
