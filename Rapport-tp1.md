@@ -1,4 +1,4 @@
-Noms des auteurs :  Arthur, Noah, Gaylor
+Noms des auteurs :  Arthur
 Date de réalisation : 07/03/25
 
 
