@@ -11,9 +11,9 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 
 - [ ] Mettre à jour le système d'exploitation
 
-J'ai utilisé la commande **sudo apt update** suivi de **sudo apt upgrade**.
+J'ai utilisé la commande ```sudo apt update``` suivi de ```sudo apt upgrade```.
 - [ ] Modifier le port d'écoute SSH par défaut.  
-Je suis aller dans le fichier de config ssh **sudo nano /etc/ssh/sshd_config**, j'ai changé le commentaire " #Port 22 " par " Port [chiffre entre 49152 et 65535] " pour sauvegarder mon changement sudo systemctl **restart sshd**
+Je suis aller dans le fichier de config ssh ```sudo nano /etc/ssh/sshd_config```, j'ai changé le commentaire " #Port 22 " par " Port [chiffre entre 49152 et 65535] " pour sauvegarder mon changement sudo systemctl ```restart sshd```
 - [ ] Créer un utilisateur avec des droits restreints.
 Je crée un utilisateur **sudo adduser username**, je lui donne un mot de passe après je le met dans le groupe docker **sudo usermod -aG docker username**
 
