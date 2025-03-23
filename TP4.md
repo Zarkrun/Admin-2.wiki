@@ -1,8 +1,8 @@
 # # TP4 : Mise en place et sécurisation du DNS public
 
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Arthur Gaylor
+Date de réalisation : 23-03-25
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
@@ -13,40 +13,90 @@ Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de
 
 **Organisation du VPS**
 
+vps/imageCrea/folder
+- /Dockerfile
+- /index.html
+- /mazone.zone
+- /named.conf
+- /html/
+
 Quelle sera votre hiérarchie de répertoires?  
 
 **Votre repository Github et son Wiki**
 
 Quelle structure allez-vous donner au repository et au wiki ?  
 
+https://github.com/Zarkrun/Admin-2/
+- /tp1/
+- /tp2/
+- /tp3/
+- /tp4/
+
+https://github.com/Zarkrun/Admin-2/wiki/
+- /TP01
+- /TP02
+- /TP03
+- /TP04
+
 **Méthode de configuration**
 
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
+
+bind mount
+
 ### Nom de domaine 
 
-/ 
+**www.l1-10.ephec-ti.be**
+
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
 
 Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
+
+Le dig sur www.google.com fonctionne.
+
 ### 1.2.2. Configuration du mode autoritaire 
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
+1. allow-query { any; };
+2. allow-query-cache { none; };
+3. recursion no;
+
 - Pourquoi interdit-on la récursion ? 
+1. Pour empécher une attaque DDOS par amplification et limiter une utilisation importante du cpu pour des taches inutiles
+
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
 
+Non, il ne faut pas configurer une zone inverse car il y a une seul adresse ip.
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
 
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
+
+Les dig **dig @localhost www.google.com**, **dig@localhost www.\l1-10.ephec-ti.be**
+
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
+
+Google ne fonctionne pas mais **l1-10.ephec-ti.be** oui, pour accéder à google nous avons besoin de la récursion.
+
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
+
+En modifiant le docker run.
+
+On y accès via la commande **docker logs dn4**.
+
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
 - Documentez votre Dockerfile. 
+
+https://github.com/Zarkrun/Admin-2/blob/main/tp04/Dockerfile
+
 - Comment avez-vous validé votre image ? 
+
+Idem qu'avant, avec les dig
+
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
@@ -57,30 +107,4 @@ Faites le bilan de la validation :
 - Indiquez le screenshot avec l'état de validation Zonemaster
 - Expliquez avec vos mots ce que signifie chaque test
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
-
-## 1.5. Pour aller plus loin [facultatif]
-
-Si vous avez mis en place un des bonus proposés, documentez votre travail ici. 
-# 2.  Sécurisation DNSSEC
-
-## 2.1. Génération des clés et signature de la zone
-
-- Documentez les modifications effectuées
-- Après redémarrage de votre serveur, quels changements observez-vous? 
-## 2.2. Validation de la clé publique via la zone parente
-
-- Documentez la procédure de création du record DS
-- Reproduisez ici votre record DS. 
-
-## 2.3. Tester la sécurisation d'une zone DNS
-
- - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
-## 2.4. Configurer un résolveur pour valider le DNSSEC
-
-- Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
-
-# Pour aller plus loin (facultatif)
-
-Si vous avez réalisé des bonus, documentez-les ici.  
-
 
