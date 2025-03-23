@@ -15,14 +15,14 @@ J'ai utilisé la commande ```sudo apt update``` suivi de ```sudo apt upgrade```.
 - [ ] Modifier le port d'écoute SSH par défaut.  
 Je suis aller dans le fichier de config ssh ```sudo nano /etc/ssh/sshd_config```, j'ai changé le commentaire " #Port 22 " par " Port [chiffre entre 49152 et 65535] " pour sauvegarder mon changement sudo systemctl ```restart sshd```
 - [ ] Créer un utilisateur avec des droits restreints.
-Je crée un utilisateur **sudo adduser username**, je lui donne un mot de passe après je le met dans le groupe docker **sudo usermod -aG docker username**
+Je crée un utilisateur ```sudo adduser username```, je lui donne un mot de passe après je le met dans le groupe docker ```usermod -aG docker username```
 
 - [ ] Désactiver l'accès SSH de l'utilisateur ```root```
-J'édite mon fichier de config **sudo nano /etc/ssh/sshd_config**, je change la ligne **PermitRootLogin yes** par **PermitRootLogin no** et pour enregistrer les changements **sudo systemctl restart sshd**
+J'édite mon fichier de config ```sudo nano /etc/ssh/sshd_config```, je change la ligne ```PermitRootLogin yes``` par ```PermitRootLogin no``` et pour enregistrer les changements ```sudo systemctl restart sshd```
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
-J'installe Fail2ban **sudo apt install fail2ban**, je copie la configuration **sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local**, je l'édite **sudo nano /etc/fail2ban/jail.local** pour remplacer le port ssh par mon port que j'avais défini et pour finir je restart mon service **sudo systemctl restart fail2ban** 
+J'installe Fail2ban ```sudo apt install fail2ban```, je copie la configuration ```sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local```, je l'édite ```sudo nano /etc/fail2ban/jail.local``` pour remplacer le port ssh par mon port que j'avais défini et pour finir je restart mon service ```sudo systemctl restart fail2ban``` 
 ## 2. Mise en place de l'authentification SSH par clé
 
 Indiquez si cette étape est mise en place, et documentez vos commandes.  
