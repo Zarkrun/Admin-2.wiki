@@ -12,12 +12,24 @@ Pour le service Web en particulier : quelle organisation utilisez-vous pour vos 
 Documentez la première version de votre configuration Web avec : 
 - la configuration de base pour le premier site
 
+Voici notre configuration :
+
 ![image](https://github.com/user-attachments/assets/d505fe2a-db9f-460c-a872-d88d037c4997)
 ![image](https://github.com/user-attachments/assets/f4997298-e555-4b1e-9346-8ae689b2d482)
 ![image](https://github.com/user-attachments/assets/154c0615-ce66-4324-81e2-47f66d81b3f4)
 
 - le Virtual Hosting
+
+Avec blog :
+ 
+![image](https://github.com/user-attachments/assets/3e920a3e-9377-4997-b297-bba3d6247871)
+![image](https://github.com/user-attachments/assets/11cc6710-be6c-4a4e-a560-232960777631)
+![image](https://github.com/user-attachments/assets/d9e70009-4526-4577-941a-991b259d982b)
+
 - la configuration des logs.
+docker logs -f container
+
+![image](https://github.com/user-attachments/assets/f4251053-6e85-4c35-a6aa-8c026beb4140)
 
 
 Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le bon fonctionnement de chaque élément.   
