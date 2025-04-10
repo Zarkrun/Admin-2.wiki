@@ -63,10 +63,7 @@ volumes:
 networks:
   dmz_net:
   db_net:
-```
-
-- Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.  
-- Etablissez une procédure de validation de l'isolation de la base de données.  
+``` 
 
 ## 3.2. Configuration d'un utilisateur non privilégié
 
