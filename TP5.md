@@ -38,6 +38,10 @@ Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le b
 # 2. Site web dynamique
 
 - Documentez la mise en oeuvre de votre site web dynamique.  
+
+Voici l'addresse ip de mon container
+![image](https://github.com/user-attachments/assets/bb1e12ae-e5d5-4ebf-8f29-3f7b61696358)
+
 - Rédigez une procédure de validation et les scenarii qu'elle comporte.  
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
