@@ -68,18 +68,23 @@ networks:
 ## 3.2. Configuration d'un utilisateur non privilégié
 
 On a rajouter le fichier my-resolv.cnf :
+
 ![image](https://github.com/user-attachments/assets/1b82366c-7194-4c92-b086-aa1ab8dc7afd)
 
 Et ajouter le nouvelle utilisateur dans user.sql :
+
 ![image](https://github.com/user-attachments/assets/640c3b21-37d5-4261-9fd0-3bb798a3c4e3)
 
 
 ## 3.3.  Backup de la DB
 
 
-La commande ````
+La commande 
+```
 docker exec tp6-db-1 mariadb-dump --all-databases -uroot -p"mypass" > ./backup_db/all-databases.sql
-``` est utilisé pour faire un backup de la db.
+``` 
+
+est utilisé pour faire un backup de la db.
 
 ![image](https://github.com/user-attachments/assets/bb8cfd01-fc75-4700-9882-8348451f5c17)
 
