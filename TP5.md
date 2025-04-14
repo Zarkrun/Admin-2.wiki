@@ -67,7 +67,10 @@ On peut voire que la connexion fonctionne:
 
 ![image](https://github.com/user-attachments/assets/1d1c8dc7-3bb2-441c-a10c-013dc052e0da)
 
-- Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
+- Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.
+
+Voici le docker-compose 
+![image](https://github.com/user-attachments/assets/60b4251b-228e-4746-a84c-0fdc03f195b6)
 
 
 
