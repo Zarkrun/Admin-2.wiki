@@ -44,6 +44,20 @@ Voici l'addresse ip de mon container
 
 - Rédigez une procédure de validation et les scenarii qu'elle comporte.  
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
+![image](https://github.com/user-attachments/assets/2618f0a1-819a-4d0c-a8f2-22e8efc6deca)
+Pour lancé mon container nginx j'ai utilisé les commandes :
+
+docker build -t TP6-nginx .
+
+docker run -p80:80 --name web --rm --mount type=bind,source=/home/julian/TP5/,target=/var/www/html/ -d TP6-nginx
+
+Et pour php :
+
+docker build -t TP6-php .
+
+docker run -d --name php --mount type=bind,source=/home/julian/TP5/www,target=/var/www/html/www TP6-php
+
+
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
 
 
