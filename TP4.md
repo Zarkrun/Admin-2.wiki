@@ -100,7 +100,12 @@ Idem qu'avant, avec les dig
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
+  l1-10    IN    NS    ns.l1-10.ephec-ti.be. 
+  ns.l1-10 IN    A     54.36.180.176
 - Montrez via des screenshots que la délégation fonctionne.  
+ 
+![image](https://github.com/user-attachments/assets/78d52c43-ca12-4805-bbb0-b8a07a24aeb4)
+
 
 ## 1.4. Validation du serveur autoritaire
 
