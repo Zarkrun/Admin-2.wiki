@@ -78,11 +78,7 @@ Et ajouter le nouvelle utilisateur dans user.sql :
 
 ## 3.3.  Backup de la DB
 
-
-La commande 
-```
-docker exec tp6-db-1 mariadb-dump --all-databases -uroot -p"mypass" > ./backup_db/all-databases.sql
-``` 
+La commande `docker exec tp6-db-1 mariadb-dump --all-databases -uroot -p"mypass" > ./backup_db/all-databases.sql`
 
 est utilisé pour faire un backup de la db.
 
@@ -91,7 +87,9 @@ est utilisé pour faire un backup de la db.
 
 ## 3.4. Logs de la DB
 
-- Documentez brièvement comment accéder aux logs de la DB. 
+La commande `docker logs tp6-db-1`
+
+![image](https://github.com/user-attachments/assets/d7f4eb2f-e119-4e31-b036-3202fbbad5c4)
 
 # 4. Sécurisation des communications avec HTTPS
 
@@ -99,14 +97,21 @@ est utilisé pour faire un backup de la db.
 
 ### 4.1.1. Génération du certificat auto-signé avec OpenSSL
 
- - Montrez par un screenshot la mise en place de votre certificat auto-signé.  
-
-{: .question }
->Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
+![image](https://github.com/user-attachments/assets/ba6edba3-45a1-4047-896c-872089ab48f7)
 
 ### 4.1.2. Configuration de Nginx en HTTPS pour le virtualhost ```www```
 
-- Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
+Dans le fichier nginx.cnf on a fait en sorte qu'il écoute sur le port 443 et qu'un tentative de connexion sur le port 80, il est redirigé vers le port sécurisé.
+
+![image](https://github.com/user-attachments/assets/fcf9bede-08a3-41e5-b643-6e61742a4a76)
+
+Dans le docker-compose, on a fait en sorte qu'il prenne le certificat en compte.
+
+![image](https://github.com/user-attachments/assets/469072fc-451e-40ed-823e-6b0d4450c244)
+
+On peut voir que le navigateur ne vois pas la connexion comme privé mais on peut quand même l'ouvrir.
+
+![Capture d'écran 2025-03-31 125215](https://github.com/user-attachments/assets/36d13b4f-669e-4413-b67a-367033b07cdf)
 
 
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
