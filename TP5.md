@@ -42,8 +42,6 @@ Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le b
 Voici l'addresse ip de mon container
 ![image](https://github.com/user-attachments/assets/bb1e12ae-e5d5-4ebf-8f29-3f7b61696358)
 
-- Rédigez une procédure de validation et les scenarii qu'elle comporte.  
-- Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
 ![image](https://github.com/user-attachments/assets/2618f0a1-819a-4d0c-a8f2-22e8efc6deca)
 Pour lancé mon container nginx j'ai utilisé les commandes :
 
@@ -57,6 +55,10 @@ docker build -t TP6-php .
 
 docker run -d --name php --mount type=bind,source=/home/julian/TP5/www,target=/var/www/html/www TP6-php
 
+![image](https://github.com/user-attachments/assets/2b27f5d9-b67c-43ca-89a5-26fa6b94bc3a)
+
+- Rédigez une procédure de validation et les scenarii qu'elle comporte.  
+- Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
 
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
 
