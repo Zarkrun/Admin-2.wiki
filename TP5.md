@@ -58,7 +58,14 @@ docker run -d --name php --mount type=bind,source=/home/julian/TP5/www,target=/v
 ![image](https://github.com/user-attachments/assets/2b27f5d9-b67c-43ca-89a5-26fa6b94bc3a)
 
 - Rédigez une procédure de validation et les scenarii qu'elle comporte.  
+
+On peut vérifier que nos container tourne sans erreur avec docker ps et tester si la connexion fonctionne 
+
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
+
+On peut voire que la connexion fonctionne:
+
+![image](https://github.com/user-attachments/assets/1d1c8dc7-3bb2-441c-a10c-013dc052e0da)
 
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
 
