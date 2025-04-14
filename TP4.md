@@ -110,6 +110,9 @@ Idem qu'avant, avec les dig
 ## 1.4. Validation du serveur autoritaire
 
 - Indiquez le screenshot avec l'état de validation Zonemaster
+
+![image](https://github.com/user-attachments/assets/7dfa05cc-2cbe-4302-988c-dd328750c773)
+
 - Expliquez avec vos mots ce que signifie chaque test
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
 
