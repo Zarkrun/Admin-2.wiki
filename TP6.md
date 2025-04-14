@@ -116,6 +116,10 @@ On peut voir que le navigateur ne vois pas la connexion comme privé mais on peu
 
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
 
+Certificat : 
+
+![image](https://github.com/user-attachments/assets/316e6527-d3d0-411e-b25f-d1d885ec2ddf)
+
 Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtuals hosts.  
 
 {: .question}
@@ -125,13 +129,31 @@ Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtu
 	- Quelle est l'URL où se trouve le token sur votre serveur nginx? 
 	- Voyez-vous le certificat reçu? De combien de parties se compose-t-il? 
 	- Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
+
+On n'a temporairement plus de log car on a redémarrer y a pas longtemps.
+
 >2. Vérifiez votre configuration ```nginx```: qu'est ce qui a changé? 
+
+Les clefs ssl on été ajouté et ouvert le port 443.
+
 >3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
+
+![image](https://github.com/user-attachments/assets/2bb5c8c0-3da5-438d-a793-986453e74db0)
+
+
 >4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
+
+![image](https://github.com/user-attachments/assets/70c7367d-f8e4-474f-bc6e-a19e94be239a)
+
 >5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```.  Que se passe-t-il?  Comment pouvez-vous corriger ça ? 
 
-
+Un certificat ne couvrant que `www.l1-10.ephec-ti.be` ne comprendras pas `blog.l1-10.ephec-ti.be`
+Il faut un certificat wildcard pour régler le problème, ce qui à été fait sur le vps.
 
 ## 4.3.  Obtention manuelle d'un certificat pour le domaine
 
 Si vous avez réalisé l'obtention d'un certificat wildcard, documentez la procédure et prouvez qu'elle fonctionne sur votre domaine (par ex. via des screenshots). 
+
+![image](https://github.com/user-attachments/assets/ec5aad56-e8ff-487a-abe0-39370d2409f0)
+
+Il y a un "*" devant l1-10.ephec-ti.be qui montre l'utilisation de la wildcard.
