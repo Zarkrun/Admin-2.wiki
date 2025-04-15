@@ -1,4 +1,4 @@
-Analyse de sécurité 
+Analyse de sécurité, encore en construction
 | #  | Menace                                       | Probabilité | Impact                                                   | Estimation du risque | Contre-mesure                                                  |
 |----|----------------------------------------------|-------------|-----------------------------------------------------------|----------------------|----------------------------------------------------------------|
 | 1  | Perte de données (panne disque par ex.)      | Moyenne     | Fort                                                      | Élevé                | Backup hors site                                               |
