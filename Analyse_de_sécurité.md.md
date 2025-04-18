@@ -16,7 +16,7 @@ Voici un schéma de notre configuration actuelle :
 __VPS__
 
    Comme nous ne sommes pas propriétaire de la machine en elle-même nous ne pouvons pas la sécuriser en état physique.    
-   De ce fait nous ne pouvons que sécuriser la connexion a distance.
+   De ce fait nous ne pouvons que sécuriser la connexion à distance.
 
 | # | Confidentialité         | Vulnérabilités et menaces |
 |----|--------------------------|------|
@@ -42,25 +42,26 @@ __DNS__
 
 | # | Confidentialité | Vulnérabilités et menaces |
 |----|--------------------------|-------|
-| 1  |             | |
-| 2  | | |
+| 1  | ID Spoofing      | menace |
+| 2  | DNS Tunneling | menace |
 
 | # | Intégrité | Vulnérabilités et menaces |
 |----|--------------------------|-------|
-| 1  |           |  |
-| 2  | |  |
+| 1  | Cache Poisoning  | menace |
+| 2  | Pas de DNSSEC | vulnérabilité |
 
 | # | Disponibilité  | Vulnérabilités et menaces |
 |----|--------------------------|-------|
-| 1  |           | |
-| 2  |  |  |
+| 1  | Déni de service      | menace |
+| 2  | Récursivité DNS activée | vulnérabilité |
+| 3  | Pas de Chiffrement DNS  | vulnérabilité |
 
 
 __MAIL__
 
 | # | Confidentialité | Vulnérabilités et menaces |
 |----|--------------------------|-------|
-| 1  |             | |
+| 1  |     | |
 | 2  | | |
 
 | # | Intégrité | Vulnérabilités et menaces |
