@@ -2,13 +2,42 @@ Voici un schéma de notre configuration actuelle :
 
 "image"
 
-On peut y voire plusieurs biens a protéger : 
+1) **Identification des biens**
 - Le VPS
-- Le serveur web
+- Le DNS   Il sert a traduire le nom de domaine de mon site a l'ip de mon vps 
 - Le serveur mail
+- Le serveur web
+- Le PHP
 - La DB
-- Le DNS 
+- La réputation de l'entreprise 
 
+2) **Vulnérabilités et menaces (CIA)**
+
+__VPS__
+
+   Comme nous ne sommes pas propriétaire de la machine en elle-même nous ne pouvons pas la sécuriser en état physique.    
+   De ce fait nous ne pouvons que sécuriser la connexion a distance.
+
+| # | Confidentialité         | Vulnérabilités et menaces |
+|----|--------------------------|------|
+| 1  | Port par défaut ssh    | vulnérabilité |
+| 2  | mot de passe OVH | menace |
+| 3  | login avec root | menace |
+| 4  | |
+
+
+| # | Intégrité| Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |  Utilisation de Debian  | vulnérabilité |
+| 2  | | |
+
+
+| # | Disponibilité  | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  | Aucun pare-feu             | menace |
+| 2  | Attaque brute force | menace |
+   
+   
 
 Analyse de sécurité : 
 | #  | Menace                                       | Probabilité | Impact                                                   | Estimation du risque | Contre-mesure                                                  |
