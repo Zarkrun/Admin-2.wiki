@@ -61,7 +61,7 @@ __MAIL__
 
 | # | Confidentialité | Vulnérabilités et menaces |
 |----|--------------------------|-------|
-| 1  |     | |
+| 1  | | |
 | 2  | | |
 
 | # | Intégrité | Vulnérabilités et menaces |
