@@ -1,4 +1,16 @@
-Analyse de sécurité, encore en construction
+Voici un schéma de notre configuration actuelle : 
+
+"image"
+
+On peut y voire plusieurs biens a protéger : 
+- Le VPS
+- Le serveur web
+- Le serveur mail
+- La DB
+- Le DNS 
+
+
+Analyse de sécurité : 
 | #  | Menace                                       | Probabilité | Impact                                                   | Estimation du risque | Contre-mesure                                                  |
 |----|----------------------------------------------|-------------|-----------------------------------------------------------|----------------------|----------------------------------------------------------------|
 | 1  | Crash d'un conteneur    | faible | Fort                                                      | Élevé                | Rajout de "restart: unless_stopped" dans le compose up                                              |
