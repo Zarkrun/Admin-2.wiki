@@ -23,21 +23,109 @@ __VPS__
 | 1  | Port par défaut ssh    | vulnérabilité |
 | 2  | mot de passe OVH | menace |
 | 3  | login avec root | menace |
-| 4  | |
 
 
 | # | Intégrité| Vulnérabilités et menaces |
 |----|--------------------------|-------|
-| 1  |  Utilisation de Debian  | vulnérabilité |
-| 2  | | |
+| 1  | Utilisation de Debian  | vulnérabilité |
+| 2  | système non mis a jour | vulnérabilité |
+| 3  | Aucune backup et de log | vulnérabilité |
 
 
 | # | Disponibilité  | Vulnérabilités et menaces |
 |----|--------------------------|-------|
 | 1  | Aucun pare-feu             | menace |
 | 2  | Attaque brute force | menace |
-   
-   
+  
+ 
+__DNS__
+
+| # | Confidentialité | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |             | |
+| 2  | | |
+
+| # | Intégrité | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |           |  |
+| 2  | |  |
+
+| # | Disponibilité  | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |           | |
+| 2  |  |  |
+
+
+__MAIL__
+
+| # | Confidentialité | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |             | |
+| 2  | | |
+
+| # | Intégrité | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |           |  |
+| 2  | |  |
+
+| # | Disponibilité  | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |           | |
+| 2  |  |  |
+  
+ 
+__WEB__
+
+| # | Confidentialité | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |             | |
+| 2  | | |
+
+| # | Intégrité | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |           |  |
+| 2  | |  |
+
+| # | Disponibilité  | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |           | |
+| 2  |  |  |
+
+
+__PHP__
+
+| # | Confidentialité | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |             | |
+| 2  | | |
+
+| # | Intégrité | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |           |  |
+| 2  | |  |
+
+| # | Disponibilité  | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |           | |
+| 2  |  |  |
+
+
+__DB__
+
+| # | Confidentialité | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |             | |
+| 2  | | |
+
+| # | Intégrité | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |           |  |
+| 2  | |  |
+
+| # | Disponibilité  | Vulnérabilités et menaces |
+|----|--------------------------|-------|
+| 1  |           | |
+| 2  |  |  |
 
 Analyse de sécurité : 
 | #  | Menace                                       | Probabilité | Impact                                                   | Estimation du risque | Contre-mesure                                                  |
