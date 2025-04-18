@@ -128,7 +128,7 @@ __DB__
 | 1  |           | |
 | 2  |  |  |
 
-Analyse de sécurité : 
+
 | #  | Menace                                       | Probabilité | Impact                                                   | Estimation du risque | Contre-mesure                                                  |
 |----|----------------------------------------------|-------------|-----------------------------------------------------------|----------------------|----------------------------------------------------------------|
 | 1  | Crash d'un conteneur    | faible | Fort                                                      | Élevé                | Rajout de "restart: unless_stopped" dans le compose up                                              |
