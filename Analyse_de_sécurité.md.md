@@ -103,5 +103,34 @@ __WEB__ avec PHP et DB
 | 3  | Crash d'un conteneur           | Faible      | Fort   | Élevé                | `restart: unless-stopped` dans le `docker-compose` |
 | 4 | Perte de données du VPS        | Faible      | Fort   | Critique             | Backups réguliers dans GitHub                      |
 
+4) **Contre-mesures
+
+__VPS__
+-Mise a jour du système d'exploitation
+-Modification du port SSH
+-Création d'un utilisateur avec des droits restreints
+-Désactivation de l'accès SSH de l'utilisateur root
+-Configuration d'un pare-feu ufw
+-Mise en place de Fail2ban
+-Backup plus fréquente
+
+__DNS__
+-Activation de DNSSEC
+-Chaîne de confiance
+-Délégation de zone
+
+__MAIL__
+
+
+__WEB__ avec PHP et DB
+-Mise en place de HTTPS
+-Sécurisation de la DB
+-Mise a jour des services
+-Seul web actif en TCP/UDP
+-Utilisation d'image mis a jour (Pas de latest)
+-
+
+
+
 
 Utilisation de l'ia : Je lui est demandé comment avoir la mise en forme des tableaux
