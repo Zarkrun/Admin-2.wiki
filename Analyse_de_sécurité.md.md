@@ -140,9 +140,12 @@ __WEB__ avec PHP et DB
 4) **Planification de la gestion en cas d’attaque**
 
 
-RPO de 3h
+Nous essayons de n'avoir que 2h de RPO 
 
-RTO de 5h, utilisation d'une image de secours.
+Le RTO maximal est de 5h
+
+En attendant la réparation de l'image principale on utilisera une image de secours.
+
 
 
 
