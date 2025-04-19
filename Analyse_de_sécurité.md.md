@@ -99,8 +99,9 @@ __WEB__ avec PHP et DB
 | #  | Menace                         | Probabilité | Impact | Estimation du risque | Contre-mesure                                      |
 |----|--------------------------------|-------------|--------|----------------------|----------------------------------------------------|
 | 1  | Données envoyées en clair (HTTP)| Élevée      | Fort   | Critique             | Implémentation de HTTPS                           |
-| 1  | Crash d'un conteneur           | Faible      | Fort   | Élevé                | `restart: unless-stopped` dans le `docker-compose` |
-| 3 | Perte de données du VPS        | Faible      | Fort   | Critique             | Backups réguliers dans GitHub                      |
-| 4  | Spam depuis le service mail | Élevée | Fort | Critique | Implémentation de DKIM/DMARC/SPF |
+| 2  | Spam depuis le service mail | Élevée | Fort | Critique | Implémentation de DKIM/DMARC/SPF |
+| 3  | Crash d'un conteneur           | Faible      | Fort   | Élevé                | `restart: unless-stopped` dans le `docker-compose` |
+| 4 | Perte de données du VPS        | Faible      | Fort   | Critique             | Backups réguliers dans GitHub                      |
+
 
 Utilisation de l'ia : Je lui est demandé comment avoir la mise en forme juste au dessus
