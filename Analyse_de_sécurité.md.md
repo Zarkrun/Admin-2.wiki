@@ -94,6 +94,7 @@ __WEB__ avec PHP et DB
 | 1  | Pas de DMZ    | vulnérabilité |
 | 2  |  |  |
 
+
 3) **Analyse des risques**
 
 | #  | Menace                         | Probabilité | Impact | Estimation du risque | Contre-mesure                                      |
@@ -103,7 +104,7 @@ __WEB__ avec PHP et DB
 | 3  | Crash d'un conteneur           | Faible      | Fort   | Élevé                | `restart: unless-stopped` dans le `docker-compose` |
 | 4 | Perte de données du VPS        | Faible      | Fort   | Critique             | Backups réguliers dans GitHub                      |
 
-4) **Contre-mesures
+4) **Contre-mesures**
 
 __VPS__
 -Mise a jour du système d'exploitation
@@ -123,13 +124,24 @@ __MAIL__
 
 
 __WEB__ avec PHP et DB
+
 -Mise en place de HTTPS
 -Sécurisation de la DB
 -Mise a jour des services
 -Seul web actif en TCP/UDP
 -Utilisation d'image mis a jour (Pas de latest)
--
+-Isolation avec DMZ
+-Configuration d’un utilisateur non privilégié pour la DB
+-Backup de la DB
+-Logs de la DB 
+-Certificat Let’s Encrypt
 
+
+4) **Planification de la gestion en cas d’attaque**
+
+
+RPO de 3h
+RTO de 5h, utilisation 
 
 
 
