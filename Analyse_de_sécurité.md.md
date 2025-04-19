@@ -94,7 +94,7 @@ __WEB__ avec PHP et DB
 | 1  | Pas de DMZ    | vulnérabilité |
 | 2  |  |  |
 
-
+3) **Analyse des risques**
 
 | #  | Menace                         | Probabilité | Impact | Estimation du risque | Contre-mesure                                      |
 |----|--------------------------------|-------------|--------|----------------------|----------------------------------------------------|
@@ -104,4 +104,4 @@ __WEB__ avec PHP et DB
 | 4 | Perte de données du VPS        | Faible      | Fort   | Critique             | Backups réguliers dans GitHub                      |
 
 
-Utilisation de l'ia : Je lui est demandé comment avoir la mise en forme juste au dessus
+Utilisation de l'ia : Je lui est demandé comment avoir la mise en forme des tableaux
