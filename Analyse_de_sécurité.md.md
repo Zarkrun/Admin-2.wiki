@@ -75,63 +75,32 @@ __MAIL__
 | 2  |  |  |
   
  
-__WEB__
+__WEB__ avec PHP et DB
 
 | # | Confidentialité | Vulnérabilités et menaces |
 |----|--------------------------|-------|
-| 1  |             | |
-| 2  | | |
+| 1  |       Utilisation de HTTP      | menace |
+| 2  | Pas de TLS | vulnérabilité |
+| 3  | Pas de logs | vulnérabilité |
 
 | # | Intégrité | Vulnérabilités et menaces |
 |----|--------------------------|-------|
-| 1  |           |  |
-| 2  | |  |
+| 1  | DB non sécurisé      | vulnérabilité  |
+| 2  | Pas de chaine de confiance |  vulnérabilité |
+| 3  | service non mis a jour | vulnérabilité |
 
 | # | Disponibilité  | Vulnérabilités et menaces |
 |----|--------------------------|-------|
-| 1  |           | |
+| 1  | Pas de DMZ    | vulnérabilité |
 | 2  |  |  |
 
 
-__PHP__
 
-| # | Confidentialité | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  |             | |
-| 2  | | |
-
-| # | Intégrité | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  |           |  |
-| 2  | |  |
-
-| # | Disponibilité  | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  |           | |
-| 2  |  |  |
-
-
-__DB__
-
-| # | Confidentialité | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  |             | |
-| 2  | | |
-
-| # | Intégrité | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  |           |  |
-| 2  | |  |
-
-| # | Disponibilité  | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  |           | |
-| 2  |  |  |
-
-
-| #  | Menace                                       | Probabilité | Impact                                                   | Estimation du risque | Contre-mesure                                                  |
-|----|----------------------------------------------|-------------|-----------------------------------------------------------|----------------------|----------------------------------------------------------------|
-| 1  | Crash d'un conteneur    | faible | Fort                                                      | Élevé                | Rajout de "restart: unless_stopped" dans le compose up                                              |
-| 2  | Perte de donnée du VPS                            | faible | fort |  Critique              | Backup régulière dans notre github                          |
+| #  | Menace                         | Probabilité | Impact | Estimation du risque | Contre-mesure                                      |
+|----|--------------------------------|-------------|--------|----------------------|----------------------------------------------------|
+| 1  | Données envoyées en clair (HTTP)| Élevée      | Fort   | Critique             | Implémentation de HTTPS                           |
+| 1  | Crash d'un conteneur           | Faible      | Fort   | Élevé                | `restart: unless-stopped` dans le `docker-compose` |
+| 3 | Perte de données du VPS        | Faible      | Fort   | Critique             | Backups réguliers dans GitHub                      |
+| 4  | Spam depuis le service mail | Élevée | Fort | Critique | Implémentation de DKIM/DMARC/SPF |
 
 Utilisation de l'ia : Je lui est demandé comment avoir la mise en forme juste au dessus
