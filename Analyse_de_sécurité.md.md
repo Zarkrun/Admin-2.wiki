@@ -141,7 +141,8 @@ __WEB__ avec PHP et DB
 
 
 RPO de 3h
-RTO de 5h, utilisation 
+
+RTO de 5h, utilisation d'une image de secours.
 
 
 
