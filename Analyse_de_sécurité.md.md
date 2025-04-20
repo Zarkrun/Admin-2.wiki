@@ -1,6 +1,7 @@
 Voici un schéma de notre configuration actuelle : 
 
-"image"
+![diagramme vps](https://github.com/user-attachments/assets/8182d2c1-94ff-4ff4-a66e-7cd398ed7cb0)
+
 
 1) **Identification des biens**
 - Le VPS
@@ -61,18 +62,18 @@ __MAIL__
 
 | # | Confidentialité | Vulnérabilités et menaces |
 |----|--------------------------|-------|
-| 1  | | |
-| 2  | | |
+| 1  | Interception des mails sans TLS | vulnerabilité |
+| 2  | Relais ouvert | vulnerabilité |
 
 | # | Intégrité | Vulnérabilités et menaces |
 |----|--------------------------|-------|
-| 1  |           |  |
-| 2  | |  |
+| 1  | Modification des contenus | vulnerabilité |
+| 2  | Spoofing | vulnerabilité |
 
 | # | Disponibilité  | Vulnérabilités et menaces |
 |----|--------------------------|-------|
-| 1  |           | |
-| 2  |  |  |
+| 1  | Saturation de la file | vulnerabilité |
+| 2  | Flood SMTP | menace |
   
  
 __WEB__ avec PHP et DB
