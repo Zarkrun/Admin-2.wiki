@@ -106,6 +106,7 @@ __WEB__ avec PHP et DB
 4) **Contre-mesures**
 
 __VPS__
+
 -Mise a jour du système d'exploitation
 
 -Modification du port SSH
@@ -120,17 +121,25 @@ __VPS__
 
 -Backup plus fréquente
 
+----------------------
 __DNS__
+
+
 -Activation de DNSSEC
 
 -Chaîne de confiance
 
 -Délégation de zone
 
+----------------------
+
 __MAIL__
 
 
+----------------------
+
 __WEB__ avec PHP et DB
+
 
 -Mise en place de HTTPS
 
@@ -152,6 +161,7 @@ __WEB__ avec PHP et DB
 
 -Certificat Let’s Encrypt
 
+----------------------
 
 4) **Planification de la gestion en cas d’attaque**
 
