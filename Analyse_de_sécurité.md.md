@@ -93,8 +93,6 @@ __WEB__ avec PHP et DB
 | # | Disponibilité  | Vulnérabilités et menaces |
 |----|--------------------------|-------|
 | 1  | Pas de DMZ    | vulnérabilité |
-| 2  |  |  |
-
 
 3) **Analyse des risques**
 
@@ -109,16 +107,24 @@ __WEB__ avec PHP et DB
 
 __VPS__
 -Mise a jour du système d'exploitation
+
 -Modification du port SSH
+
 -Création d'un utilisateur avec des droits restreints
+
 -Désactivation de l'accès SSH de l'utilisateur root
+
 -Configuration d'un pare-feu ufw
+
 -Mise en place de Fail2ban
+
 -Backup plus fréquente
 
 __DNS__
 -Activation de DNSSEC
+
 -Chaîne de confiance
+
 -Délégation de zone
 
 __MAIL__
@@ -127,14 +133,23 @@ __MAIL__
 __WEB__ avec PHP et DB
 
 -Mise en place de HTTPS
+
 -Sécurisation de la DB
+
 -Mise a jour des services
+
 -Seul web actif en TCP/UDP
+
 -Utilisation d'image mis a jour (Pas de latest)
+
 -Isolation avec DMZ
+
 -Configuration d’un utilisateur non privilégié pour la DB
+
 -Backup de la DB
+
 -Logs de la DB 
+
 -Certificat Let’s Encrypt
 
 
