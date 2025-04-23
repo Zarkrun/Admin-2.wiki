@@ -135,6 +135,7 @@ __DNS__
 
 __MAIL__
 
+-Sécurisation du serveur mail (TLS forcé, SPF/DKIM/DMARC)
 
 ----------------------
 
