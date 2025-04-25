@@ -1,5 +1,3 @@
-"TP8 :  Docker Swarm & High availability"
-
 # TP8 :  Docker Swarm & High availability
 
 
