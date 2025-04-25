@@ -1,61 +1,70 @@
 
 # 1. Bug report
 
-Cette section doit être publiée à deux endroits : 
-- dans la section Issues de votre repository de groupe
-- dans la page Wiki contenant l'ensemble de votre rapport de troubleshooting
+### Titre
+Les certificats ne sont pas pris en compte
+
+### Description du bug
+
+Le docker mail ne trouve pas les certificat cerbot. (probable)
+Les mails ne sont pas envoyé
+
+### Système concerné
+
+- Infrastructure : VPS Debian 12
+- Environnement : Docker + mailserver
+- Domaine concerné : l1-10.ephec-ti.be
+- Thunderbird : sur ma machine personnelle
+- Action : mail envoyé
+- Fichier de configuration : compose.yaml et conteneur Docker mailserver.
+
+### Étapes pour reproduire
+
+Envoyé un mail.
+
+### Début d’analyse
+
+Le problème viens probablement d'une erreur dans le processus d'authentification.
 
 Elle contiendra les éléments suivants : 
 
-- Un titre, décrivant brièvement mais précisément le bug et son contexte
-- Un descriptif du bug, avec des screenshots illustrant les symptômes, avec :  
-	- le résultat normalement attendu
-	- le résultat obtenu (bug)
-- Un descriptif du système dans lequel le bug se produit
-	- infrastructure impliquée (idéalement avec un schéma)
-	- logiciels utilisés (avec leur version)
-	- configurations utilisées (pointeurs vers les fichiers)
-- Les étapes précises pour reproduire le bug
-- Eventuellement (pour l'issue Github) : un début d'analyse, listant quelques symptômes déjà collectés avec : 
-	- la commande ou l'outil utilisé, et dans quel contexte (machine source et machine cible notamment)
-	- le résultat obtenu  (screenshot)
-	- la conclusion que vous tirez de cette étape d'analyse
-
 # 2. Analyse du problème
 
-Dans cette section, vous listez systématiquement tous les symptômes collectés.  Pour chaque étape, vous donnez, brièvement mais précisément : 
-- la commande ou l'outil utilisé, et dans quel contexte (machine source et machine cible notamment)
-- le résultat obtenu  (screenshot)
-- la conclusion que vous tirez de cette étape d'analyse
+
+Le docker mail ne trouve pas les certificat cerbot.
+Les mails ne sont pas envoyé.
+![image](https://github.com/user-attachments/assets/464f8053-8cd2-47dd-bf72-b414739c5bae)
+
+Il y a sans doute un problème avec les certificat certbot
 
 ## Exemple de premier symptôme
-- Commande : depuis un poste client sur Internet, effectuer un ```ping www.lx-y.ephec-ti.be```. 
-- Résultat obtenu : 100% de perte, request timeout
-- Conclusions : 
-	- Le ping a pu partir vers une adresse IP => La résolution DNS a renvoyé une adresse
-	- Le ping n'est pas revenu => l'hôte est down ou les messages ICMP sont filtrés.  
-## Second symptome
-- Commande : ....
-- Résultat obtenu : ... 
-- Conclusions : .... 
+
+Le mail ne veut pas partir quand on souhaite en envoyé un
+
+Conclusion : le service mail ne fonctionne pas.
 
 # 3. Explication du problème 
-Détaillez ici ce qui posait problème  : 
-- Le bug en lui-même : ligne de config erronnée, opération non effectuée, ... 
-	- Ex : le serveur DNS n'a pas été redémarré après modification du fichier de zone
-- L'explication : pourquoi cette erreur a mené aux symptômes observés.  
-	- Ex : Tant que les configurations ne sont pas rechargées par ex. par un redémarrage, le serveur continue sur la version du fichier de zone qu'il a en mémoire, sans tenir compte des changements effectués sur le disque.  
+
+Le fichier de config ``compose.yaml`` n'avait pas de volume pour donner l'accès au certificat certbot généré au TP6.
+
+![image](https://github.com/user-attachments/assets/ae068aa8-2a53-4dcc-a280-5c7a86661519)
+
+Explication : Le mail ne peut pas partir car le serveur ne parvient pas à négocier une connexion TLS chiffré. 
 
 # 4. Correction du bug
-Donner les étapes pour corriger le bug. 
+
 
 # 5. Validation
 
 ## Procédure
-Documentez les étapes d' procédure de validation pour s'assurer que le bug est bien solutionné.  
-1.  Commande 1 - résultat attendu
-2. Commande 2 - résultat attendu
-3. ... 
+
+1. Corriger le fichier ``compose.yaml`` avec la ligne ``- ../certificate/letsencrypt/letsencrypt/:/etc/letsencrypt/``.
+![image](https://github.com/user-attachments/assets/9c43677a-5110-4d0e-a691-9fae9028de9b)
+
+2. Redémarrer le Docker ``mailserver``.
 
 ## Vérification
-- Appliquez votre procédure et prouvez, en copiant ou en montrant un screenshot du résultat de chaque commande, que votre problème est résolu.  
+
+Le mail est passé.
+
+![image](https://github.com/user-attachments/assets/7cee86f7-ae95-46d7-b7a9-13119604ff2a)
