@@ -1,14 +1,17 @@
 # TP9 :  High Throughput on Woodytoys
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  arthur gaylor
+Date de réalisation : 11-05-25
 
 
 # 1. Un nouveau service Web pour WoodyToys avec Docker Stack
 
 ## Découverte du service Web 
 
-- Expliquez sur votre Wiki pourquoi l'utilisation de la directive `build`ne convient pas dans le contexte Docker Swarm. 
+- Expliquez sur votre Wiki pourquoi l'utilisation de la directive `build` ne convient pas dans le contexte Docker Swarm. 
+
+La directive `build` construit le docker à partir d'une image locale alors que `Docker Swarm` attend une image poussée dans un registre Docker.
+
 - Documentez sur votre Wiki les flux de données présents, en vous basant sur un schéma commenté.  
 
 <img src="../img/woody_base.png" width="700" />
