@@ -49,7 +49,20 @@ On voit bien que mon docker est actif
 
 # 3. DNS Round robin
 
-Documentez la mise en oeuvre du Round Robin DNS, et montrez qu'il fonctionne en documentant les commandes ou manipulations de validation.   
+Documentez la mise en oeuvre du Round Robin DNS, et montrez qu'il fonctionne en documentant les commandes ou manipulations de validation.
+
+On peut voire que ma configuration est bien mise dans le bind sur le containeur DNS
+
+![image](https://github.com/user-attachments/assets/d30b4ca3-a6ee-44f4-b56b-7edc7e606ff7)
+   
+Je vois bien mes trois VPS s'afficher avec ma requete curl 
+
+![image](https://github.com/user-attachments/assets/f5def330-5c63-40f0-bfb1-a9f046c0be4e)
+
+La page s'affiche bien sur mon navigateur
+
+![image](https://github.com/user-attachments/assets/90c99a85-aecf-4cd6-a247-cebd24bf188a)
+
 
 # 4. Pour aller plus loin
 
