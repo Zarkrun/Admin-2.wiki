@@ -10,20 +10,35 @@ Date de réalisation : 11-05-25
 
 - Expliquez sur votre Wiki pourquoi l'utilisation de la directive `build` ne convient pas dans le contexte Docker Swarm. 
 
-La directive `build` construit le docker à partir d'une image locale alors que `Docker Swarm` attend une image poussée dans un registre Docker.
+    - La directive `build` construit le docker à partir d'une image locale alors que `Docker Swarm` attend une image poussée dans un registre Docker.
 
 - Documentez sur votre Wiki les flux de données présents, en vous basant sur un schéma commenté.  
 
-<img src="../img/woody_base.png" width="700" />
-<figcaption><small>Stack Woodytoys</small></figcaption>
+![image](https://github.com/user-attachments/assets/b52cb479-6457-4c9e-ba76-077cbba384ae)
 
+1. Le client fait une requête http pour afficher le site web, celle-ci et toutes les requêtes suivantes sont ressuent par **NGINX** qui fonctionne comme un reverse-proxy. Si l’élément demandé est statique il répond directement sinon il dirige la requête vers **Flask**
 
+2.  Une fois la transmise à **Flask** il fait office d'API et interroge la base de donnée **MySQL** si il n'a pas l'information en cache dans **redis**.
+
+3.  Une fois la réponse obtenue **Flask** répond à **NGINX** qui répond au **Client**
 
 ## Déploiement sur Swarm
 
 - Documentez l'adaptation du service afin de le faire tourner sur Swarm. 
+
+    - Il a fallut changer les `built` en `image` et publié les images sur Docker Hub via le script fourni mais modifié pour fonctionné avec nos modifications.
+
 - Documentez vos observation et analyses des limitations, en détaillant les performances chiffrées observées. 
+
+    - L'image demande beaucoup de temps pour être chargé complétement +/- 16 secondes.
+
+![image](https://github.com/user-attachments/assets/e6a75912-2ede-4a92-8436-780591698255)
+
+La requête lourde prend 5 secondes.
+
+
 - Documentez votre campagne de mesure
+
 
 
 #### Questions 
