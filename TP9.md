@@ -79,10 +79,26 @@ https://www.sweharris.org/post/2017-07-30-docker-placement/
 - Documentez la mise en oeuvre du CDN dans le service Web
 - Documentez les mesures de performances obtenues après cette modification. 
 - Analysez les résultats obtenus.  
+
+Nous n’avons pas intégré de **CDN**, car nous avons choisi de ne pas utiliser de carte bancaire dans le cadre du cours.
+
+Cela dit, voici les avantages qu’apporterait l’utilisation d’un **CDN** :
+
+    - Diminution du temps de chargement
+
+    - Capacité à mieux gérer la montée en charge
+
+    - Allègement de la charge sur le serveur front-end
+
+    - Meilleure réactivité de l’application
+
+
+Le **CDN** constitue une bonne solution pour optimiser les performances liées aux ressources statiques. Il vient en complément des optimisations telles que l’utilisation de **réplicas** et de **Redis** pour le cache.
+
 # 4. Database
 
 Citer et expliquer sur votre Wiki une solution pour améliorer les performances au niveau d'une DB? (une brève description et la présentation de l'un ou l'autre avantage, inconvenient, particularité, ... sont suffisants)
 
+### Sharding
 
-Par exemple celle ci:
-<img src="../img/woody_cqrs.png" width="700" />
+Le sharding consiste à mettre en place un ou plusieurs autre database pour partagé les données et augmenter la scalabilité mais peut poser problème pour la synchronisation entre les db.
