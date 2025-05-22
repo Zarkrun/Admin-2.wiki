@@ -1,3 +1,7 @@
+
+![image](https://github.com/user-attachments/assets/45133668-26fb-47ec-a856-e169afd1d541)
+
+
 Voici un schéma de notre configuration actuelle : 
 
 ![diagramme vps](https://github.com/user-attachments/assets/8182d2c1-94ff-4ff4-a66e-7cd398ed7cb0)
