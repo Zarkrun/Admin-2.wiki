@@ -74,6 +74,8 @@ https://www.sweharris.org/post/2017-07-30-docker-placement/
 - Documentez les mesures de performances obtenues après cette modification. 
 - Analysez ces mesures : Est-ce que cette cache améliore les performances ? de combien ?
 
+A faire
+
 # 3. CDN
 
 - Documentez la mise en oeuvre du CDN dans le service Web
