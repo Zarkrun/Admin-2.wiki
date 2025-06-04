@@ -74,7 +74,47 @@ https://www.sweharris.org/post/2017-07-30-docker-placement/
 - Documentez les mesures de performances obtenues après cette modification. 
 - Analysez ces mesures : Est-ce que cette cache améliore les performances ? de combien ?
 
-A faire
+docker-compose.yml
+
+```yml
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    networks:
+      - woody_net
+
+```
+
+modification dans le main.py
+
+```py
+import uuid
+from datetime import datetime
+
+from flask import Flask, request
+from flask_cors import CORS
+
+import redis
+
+import woody
+
+app = Flask('my_api')
+cors = CORS(app)
+
+r = redis.Redis(host='redis', port=6379, db=0)
+
+
+@app.get('/api/ping')
+def ping():
+    return 'ping'
+
+```
+
+L'ajout du cache redis réduit le temps nécessaire d'une deuxième requête **heavy computation** 
+
+![image](https://github.com/user-attachments/assets/5c51163d-83a0-42b7-84c7-4cc8f00912c5)
+
 
 # 3. CDN
 
