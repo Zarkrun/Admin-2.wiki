@@ -37,15 +37,11 @@ __VPS__
 | 9  | Mail | Relais ouvert | Utilisation de notre serveur mail pour envoyer de faux mails, spam (risque de blocage de notre serveur)|
 | 10 | Mail | Utilisation de SMTP au lieu de SMTPS | Interception des identifiants, modification du contenu des mails, ... |
 | 11 | Mail | Saturation de la file/Flood SMTP | Saturation du serveur mail et blocage du traitement des mails légitimes |
-| 12 | Serveur Web | Utilisation de HTTP | Site non sécurisé, tout passe en clair sur le réseau|
+| 12 | Serveur Web | Utilisation de HTTP | Site non sécurisé, tout passe en clair sur le réseau, risque d'attaque de man-in-the-middle  |
 | 13 | Serveur Web | Pas de logs | Impossibilité d'analyser ce qui s'est passé en cas de problème ou d'attaque sur le serveur |
-| 14 | Serveur Web | Pas de chaine de confiance | vulnérabilité |
 | 15 | DB | Mot de passe par défaut | Tout le monde pouvait se connecter à la base de données  |
-| 3  | service non mis a jour | vulnérabilité |
-
-| # | Disponibilité  | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  | Pas de DMZ    | vulnérabilité |
+| 16 | VPS | service non mis à jour | Risque d'avoir des vulnérabilités accessible pour des cybercriminels |
+| 17 | VPS/Docker | Pas de DMZ    | Une image docker compromise pourrait accéder à d'autres images et les corrompre également |
 
 3) **Analyse des risques**
 
