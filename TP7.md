@@ -9,7 +9,8 @@ Date de réalisation : 24-4-2025
 
 Documentez brièvement la répartition de vos services sur les différents VPS, et notamment le service mail.  
  
-![image](https://github.com/user-attachments/assets/66865219-f407-47f9-a17d-4c2f2778e077)
+![schéma vps](https://github.com/user-attachments/assets/0531278a-83c5-4576-b43a-4e555e673030)
+
 
 # 1.  Mise en place du service mail
 
@@ -120,12 +121,14 @@ Les ports utilisés sont le 993 et 465 => c'est du TLS implicite
 
 ### 2.2.2. SPF
 
-- Documentez et commentez le résultat MXToolbox de cette étape.  
+- Documentez et commentez le résultat MXToolbox de cette étape.
+
 ![image](https://github.com/user-attachments/assets/cfc4b7aa-6817-48e0-8753-c932a5c1de72)
 
 - Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
 
 Le mail est passé
+
 ![image](https://github.com/user-attachments/assets/83847573-8aa8-4ff3-9183-d65f5dc9d48a)
 ![image](https://github.com/user-attachments/assets/9bd9482a-12e3-4166-a2f2-1fc8b27e6e2a)
 
@@ -148,9 +151,51 @@ Les clés on été générés via la commande ``docker exec -it mailserver setup
 
 - Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu. 
  
-Le record DMARC a été ajouté dans le ajouté à la config du [DNS](###fichier_de_zone)
+Le record DMARC a été ajouté dans le fichier de zone 
+
+```$ORIGIN l1-10.ephec-ti.be.
+$TTL 86400
+
+@    IN    SOA   ns.l1-10.ephec-ti.be. admin.l1-10.ephec-ti.be. (
+               2025051101 ; Serial
+               14400      ; Refresh
+               3600       ; Retry
+               1209600    ; Expire
+               86400 )    ; Minimum TTL
+
+@         IN    NS    ns.l1-10.ephec-ti.be.
+ns        IN    A     54.36.180.176
+www       IN    CNAME ns.l1-10.ephec-ti.be.
+blog      IN    CNAME ns.l1-10.ephec-ti.be.
+
+mail      IN    A     54.36.180.176
+@         IN    MX    10 mail.l1-10.ephec-ti.be.
+
+web.l1-10.ephec-ti.be.        150     IN      A       54.36.183.127
+web.l1-10.ephec-ti.be.        150     IN      A       54.36.180.176
+web.l1-10.ephec-ti.be.        150     IN      A       54.36.183.64
+
+_dmarc.l1-10.ephec-ti.be. IN TXT "v=DMARC1; p=none; rua=mailto:user1@l1-10.ephec-ti.be; ruf=mailto:user1@l1-10.ephec-ti.be; sp=none; ri=86400"
+
+@	  IN 	TXT "v=spf1 mx ~all"
+
+mail._domainkey IN      TXT     ( 
+		"v=DKIM1; h=sha256; k=rsa; "
+          	"p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7DiF5PteF9SXe31xCWshd4ycl8D9YJSwo7dcqwc3i0/MiSADaiFC1gpMJKvYup3WdDAqr"
+		"oHSuNehvuVaIb99L8Vha1cU0hwB/OgY+H7EGWV3fY0CFszOP0ToTCaMxTzZgnyUvvh+OkTjtL5QoHhWIH478HD79rvBPKihiEpvKgzNRRp6JB/Zfirk"
+		"yD/QGBvfWFm/ieOkc9QSPtG+8E1aL285FPVsLXW3DxNJ39QWI3qOpMt2btjPh7pRo2beyjOMAzU87oGbeINEYrppqDEn1sUOv7/44jNwmM5jGxPeO15"
+		"texUYiHVT/1J91TNkWsHsGRTDMllkduD5xT56sIFDpwIDAQAB" 
+	)
+
+_acme-challenge.l1-10.ephec-ti.be. IN TXT "GMavpCuO6-l-vUxDEguoaLoPR_KdBNnFSuzryRvSP74"
+```
+
+Voici le résulat sur MXToolBox.
 
 ![image](https://github.com/user-attachments/assets/55323d16-f939-40b5-a216-03427faec61d)
+
+
+
 ![image](https://github.com/user-attachments/assets/131a324f-3363-442a-93cf-7159cd6a697b)
 
 - Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
