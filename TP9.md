@@ -39,8 +39,6 @@ La requête lourde prend 5 secondes.
 
 - Documentez votre campagne de mesure
 
-
-
 #### Questions 
 >1. Est-ce que l'augmentation du nombre de replicas résout les problèmes ? Répondez en comparant les premiers chiffres de performance observés avec des mesures effectuées après la modification.  Pour chacune des trois limitations, commentez les éventuelles améliorations en étant critiques (les limitations artificielles ne sont peut-être pas représentatives de la réalité). 
 
@@ -135,7 +133,7 @@ Cela dit, voici les avantages qu’apporterait l’utilisation d’un **CDN** :
     - Meilleure réactivité de l’application
 
 
-Le **CDN** constitue une bonne solution pour optimiser les performances liées aux ressources statiques. Il vient en complément des optimisations telles que l’utilisation de **réplicas** et de **Redis** pour le cache.
+Le **CDN** constitue une bonne solution pour optimiser les performances liées aux ressources statiques. Il vient en complément des optimisations telles que l’utilisation de **réplicas** et de **Redis** pour le cache. Dans notre cas cela permettrait d’accélérer le chargement de l'image en arrière plan.
 
 # 4. Database
 
