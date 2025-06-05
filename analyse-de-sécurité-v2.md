@@ -8,22 +8,13 @@ Voici un schéma de notre configuration actuelle :
 1) **Identification des biens**
 
 | # | Asset | Propriété | Importance |
-|----|--------------------------|------|-----|
-| 1 |  VPS | Physique | Élevée |
-| 2 | DNS | Logique | Élevée |
+|---|--------------------------|------|-----|
+| 1 | VPS   | Physique | Élevée |
+| 2 | DNS   | Logique | Élevée |
 | 3 | serveur mail | Logique  | Élevée |
-| 4 | serveur web| | Logique  | Modérée |
-| 5 | PHP | Logique | Modérée |
-| 6 | DB | Logique | Modérée |
-| 7 | réputation de l'entreprise | Logique | Élevée |
-
-- Le VPS
-- Le DNS   Il sert a traduire le nom de domaine de mon site a l'ip de mon vps 
-- Le serveur mail
-- Le serveur web
-- Le PHP
-- La DB
-- La réputation de l'entreprise 
+| 4 | serveur web | Logique  | Modérée |
+| 5 | PHP   | Logique | Modérée |
+| 6 | DB    | Logique | Modérée |
 
 2) **Vulnérabilités et menaces (CIA)**
 
