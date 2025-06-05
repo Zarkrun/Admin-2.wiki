@@ -23,25 +23,14 @@ __VPS__
    Comme nous ne sommes pas propriétaire de la machine en elle-même nous ne pouvons pas la sécuriser en état physique.    
    De ce fait nous ne pouvons que sécuriser la connexion à distance.
 
-| # | Confidentialité         | Vulnérabilités et menaces |
-|----|--------------------------|------|
-| 1  | Port par défaut ssh    | vulnérabilité |
-| 2  | mot de passe OVH | menace |
-| 3  | login avec root | menace |
-
-
-| # | Intégrité| Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  | Utilisation de Debian  | vulnérabilité |
-| 2  | système non mis a jour | vulnérabilité |
-| 3  | Aucune backup et de log | vulnérabilité |
-
-
-| # | Disponibilité  | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  | Aucun pare-feu             | menace |
-| 2  | Attaque brute force | menace |
-  
+| #  | Item      | Vulnérabilité | Menace |
+|----|----------------------|---------------|--------|
+| 1  | Port par défaut ssh  | Souvent scanné sur Internet | Risque d'attaque par brute force par un cybercriminel | 
+| 2  | login avec root      | Un accès root permet d'avoir un accès complet au système | En cas de login avedc root, tout le système peut être compromis |
+| 3  | système non mis a jour | Risque de faille de sécurité | Utilisation d'une faille pour prendre le contrôle d'un asset |
+| 4  | Aucun backup et logging | - | Aucune moyen de savoir ce qui s'est passé en cas de problème |
+| 5  | Aucun pare-feu | tous les services du serveur peuvent être accéder depuis l'extérieur | un cybercriminel pourrait utiliser une faille ou un service non sécurisé pour compromettre le système |
+ 
  
 __DNS__
 
