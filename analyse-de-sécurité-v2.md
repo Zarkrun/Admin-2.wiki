@@ -54,10 +54,7 @@ __VPS__
 | 5  | Aucun pare-feu | Très élevée | Critique | Très élevée | Activation et configuration de ufw (firewall) |
 | 6  | DNS | ID Spoofing | Elevée | Elevée | Elevée | Installation et configuration de DNSSEC |
 | 7  | DNS | DNS Tunneling | Elevée | Elevée | Elevée | Installation et configuration de DNSSEC |
-| 8  | Mail | - Pas de certificat TLS 
-- Relais ouvert 
-- Utilisation de SMTP au lieu de SMTPS 
-| Elevée | Elevée | Elevée | Installatiuon de certificats OPENSSL et Let's Encrypt pour utilisation de SMTPS au lieu de SMTP |
+| 8  | Mail | - Pas de certificat TLS - Relais ouvert - Utilisation de SMTP au lieu de SMTPS | Elevée | Elevée | Elevée | Installatiuon de certificats OPENSSL et Let's Encrypt pour utilisation de SMTPS au lieu de SMTP |
 | 11 | Mail | Saturation de la file/Flood SMTP | Saturation du serveur mail et blocage du traitement des mails légitimes |
 | 12 | Serveur Web | Utilisation de HTTP | Site non sécurisé, tout passe en clair sur le réseau, risque d'attaque de man-in-the-middle  |
 | 13 | Serveur Web | Pas de logs | Impossibilité d'analyser ce qui s'est passé en cas de problème ou d'attaque sur le serveur |
