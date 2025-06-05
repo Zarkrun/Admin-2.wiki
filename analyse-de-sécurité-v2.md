@@ -54,18 +54,16 @@ __VPS__
 | 5  | Aucun pare-feu | Très élevée | Critique | Très élevée | Activation et configuration de ufw (firewall) |
 | 6  | DNS | ID Spoofing | Elevée | Elevée | Elevée | Installation et configuration de DNSSEC |
 | 7  | DNS | DNS Tunneling | Elevée | Elevée | Elevée | Installation et configuration de DNSSEC |
-| 8  | Mail | - Pas de certificat TLS - Relais ouvert - Utilisation de SMTP au lieu de SMTPS | Elevée | Elevée | Elevée | Installatiuon de certificats OPENSSL et Let's Encrypt pour utilisation de SMTPS au lieu de SMTP |
-| 11 | Mail | Saturation de la file/Flood SMTP | Saturation du serveur mail et blocage du traitement des mails légitimes |
-| 12 | Serveur Web | Utilisation de HTTP | Site non sécurisé, tout passe en clair sur le réseau, risque d'attaque de man-in-the-middle  |
-| 13 | Serveur Web | Pas de logs | Impossibilité d'analyser ce qui s'est passé en cas de problème ou d'attaque sur le serveur |
-| 14 | DB | Mot de passe par défaut | Tout le monde pouvait se connecter à la base de données  |
-| 15 | VPS | service non mis à jour | Risque d'avoir des vulnérabilités accessible pour des cybercriminels |
-| 16 | VPS/Docker | Pas de DMZ    | Une image docker compromise pourrait accéder à d'autres images et les corrompre également |
-
-| 1  | Données envoyées en clair (HTTP)| Élevée      | Fort   | Critique             | Implémentation de HTTPS                           |
-| 2  | Spam depuis le service mail | Élevée | Fort | Critique | Implémentation de DKIM/DMARC/SPF |
-| 3  | Crash d'un conteneur           | Faible      | Fort   | Élevé                | `restart: unless-stopped` dans le `docker-compose` |
-| 4 | Perte de données du VPS        | Faible      | Fort   | Critique             | Backups réguliers dans GitHub                      |
+| 8-10  | Mail | Pas de certificat TLS,  Relais ouvert, Utilisation de SMTP au lieu de SMTPS | Elevée | Elevée | Elevée | Installatiuon de certificats OPENSSL et Let's Encrypt pour utilisation de SMTPS au lieu de SMTP |
+| 11 | Mail | Saturation de la file/Flood SMTP | x | x | x |  |
+| 12 | Serveur Web | Utilisation de HTTP  | x | x | x |  |
+| 13 | Serveur Web | Pas de logs | x | x | x |  |
+| 14 | DB | Mot de passe par défaut | x | x | x |  |
+| 16 | VPS/Docker | Pas de DMZ    | x | x | x |  |
+| 17 | Données envoyées en clair (HTTP)| Élevée      | Fort   | Critique             | Implémentation de HTTPS                           |
+| 18 | Spam depuis le service mail | Élevée | Fort | Critique | Implémentation de DKIM/DMARC/SPF |
+| 19 | Crash d'un conteneur           | Faible      | Fort   | Élevé                | `restart: unless-stopped` dans le `docker-compose` |
+| 20 | Perte de données du VPS        | Faible      | Fort   | Critique             | Backups réguliers dans GitHub                      |
 
 4) **Contre-mesures**
 
