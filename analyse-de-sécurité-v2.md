@@ -39,14 +39,32 @@ __VPS__
 | 11 | Mail | Saturation de la file/Flood SMTP | Saturation du serveur mail et blocage du traitement des mails légitimes |
 | 12 | Serveur Web | Utilisation de HTTP | Site non sécurisé, tout passe en clair sur le réseau, risque d'attaque de man-in-the-middle  |
 | 13 | Serveur Web | Pas de logs | Impossibilité d'analyser ce qui s'est passé en cas de problème ou d'attaque sur le serveur |
-| 15 | DB | Mot de passe par défaut | Tout le monde pouvait se connecter à la base de données  |
-| 16 | VPS | service non mis à jour | Risque d'avoir des vulnérabilités accessible pour des cybercriminels |
-| 17 | VPS/Docker | Pas de DMZ    | Une image docker compromise pourrait accéder à d'autres images et les corrompre également |
+| 14 | DB | Mot de passe par défaut | Tout le monde pouvait se connecter à la base de données  |
+| 15 | VPS | service non mis à jour | Risque d'avoir des vulnérabilités accessible pour des cybercriminels |
+| 16 | VPS/Docker | Pas de DMZ    | Une image docker compromise pourrait accéder à d'autres images et les corrompre également |
 
 3) **Analyse des risques**
 
-| #  | Menace                         | Probabilité | Impact | Estimation du risque | Contre-mesure                                      |
-|----|--------------------------------|-------------|--------|----------------------|----------------------------------------------------|
+| #  | Menace                         | Probabilité | Impact   | Estimation du risque | Contre-mesure                                      |
+|----|--------------------------------|-------------|----------|----------------------|----------------------------------------------------|
+| 1  | Port par défaut ssh            | Très élevée | Critique | Très élevée          | Modification du port SSH (changer 22 en 53822) | 
+| 2  | login avec root      | Elevée | Critique | Elevée | Update de la confif ssh pour interdire le login root |
+| 3  | système non mis a jour | Elevée  | Modérée | Modérée | Mise à jour du système (apt update & apt upgrade) |
+| 4  | Aucun backup et logging | Modérée | Modérée | Modérée | Mise en place d'un backup externe des données (sur github) |
+| 5  | Aucun pare-feu | Très élevée | Critique | Très élevée | Activation et configuration de ufw (firewall) |
+| 6  | DNS | ID Spoofing | Elevée | Elevée | Elevée | Installation et configuration de DNSSEC |
+| 7  | DNS | DNS Tunneling | Elevée | Elevée | Elevée | Installation et configuration de DNSSEC |
+| 8  | Mail | - Pas de certificat TLS 
+- Relais ouvert 
+- Utilisation de SMTP au lieu de SMTPS 
+| Elevée | Elevée | Elevée | Installatiuon de certificats OPENSSL et Let's Encrypt pour utilisation de SMTPS au lieu de SMTP |
+| 11 | Mail | Saturation de la file/Flood SMTP | Saturation du serveur mail et blocage du traitement des mails légitimes |
+| 12 | Serveur Web | Utilisation de HTTP | Site non sécurisé, tout passe en clair sur le réseau, risque d'attaque de man-in-the-middle  |
+| 13 | Serveur Web | Pas de logs | Impossibilité d'analyser ce qui s'est passé en cas de problème ou d'attaque sur le serveur |
+| 14 | DB | Mot de passe par défaut | Tout le monde pouvait se connecter à la base de données  |
+| 15 | VPS | service non mis à jour | Risque d'avoir des vulnérabilités accessible pour des cybercriminels |
+| 16 | VPS/Docker | Pas de DMZ    | Une image docker compromise pourrait accéder à d'autres images et les corrompre également |
+
 | 1  | Données envoyées en clair (HTTP)| Élevée      | Fort   | Critique             | Implémentation de HTTPS                           |
 | 2  | Spam depuis le service mail | Élevée | Fort | Critique | Implémentation de DKIM/DMARC/SPF |
 | 3  | Crash d'un conteneur           | Faible      | Fort   | Élevé                | `restart: unless-stopped` dans le `docker-compose` |
