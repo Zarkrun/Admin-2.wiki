@@ -43,7 +43,7 @@ __VPS__
 | 16 | VPS/Docker | Pas de DMZ    | Une image docker compromise pourrait accéder à d'autres images et les corrompre également |
 
 3) **Analyse des risques**
-0
+
 | #  | Menace                         | Probabilité | Impact   | Estimation du risque | Contre-mesure                                      |
 |----|--------------------------------|-------------|----------|----------------------|----------------------------------------------------|
 | 1  | Port par défaut ssh            | Très élevée | Critique | Très élevée          | Modification du port SSH (changer 22 en 53822) | 
