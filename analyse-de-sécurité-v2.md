@@ -3,8 +3,7 @@
 
 Voici un schéma de notre configuration actuelle : 
 
-![diagramme vps](https://github.com/user-attachments/assets/8182d2c1-94ff-4ff4-a66e-7cd398ed7cb0)
-
+![schemav2](https://github.com/user-attachments/assets/b94393f8-55f3-4893-b1cf-2f3db112b9e0)
 
 1) **Identification des biens**
 
