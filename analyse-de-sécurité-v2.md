@@ -30,8 +30,7 @@ __VPS__
 | 3  | système non mis a jour | Risque de faille de sécurité | Utilisation d'une faille pour prendre le contrôle d'un asset |
 | 4  | Aucun backup et logging | - | Aucune moyen de savoir ce qui s'est passé en cas de problème |
 | 5  | Aucun pare-feu | tous les services du serveur peuvent être accéder depuis l'extérieur | un cybercriminel pourrait utiliser une faille ou un service non sécurisé pour compromettre le système |
-| 6  | DNS | ID Spoofing      | - Empoisonnement du cache par un cybercriminel qui envoie de fausse réponse (Cache Poisoning)
-- Une attaque DDOS par amplification pour inonder le serveur de requêtes |
+| 6  | DNS | ID Spoofing      | - Empoisonnement du cache par un cybercriminel qui envoie de fausse réponse (Cache Poisoning) - Une attaque DDOS par amplification pour inonder le serveur de requêtes |
 | 7  | DNS | DNS Tunneling | Utilisation du DNS pour exfiltrer des données et passer outre le pare-feu |
 | 8  | Mail | Pas de certificat TLS | Un cybercriminel peut intercepter les mails |
 | 9  | Mail | Relais ouvert | Utilisation de notre serveur mail pour envoyer de faux mails, spam (risque de blocage de notre serveur)|
