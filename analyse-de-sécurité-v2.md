@@ -43,7 +43,7 @@ __VPS__
 | 16 | VPS/Docker | Pas de DMZ    | Une image docker compromise pourrait accéder à d'autres images et les corrompre également |
 
 3) **Analyse des risques**
-
+0
 | #  | Menace                         | Probabilité | Impact   | Estimation du risque | Contre-mesure                                      |
 |----|--------------------------------|-------------|----------|----------------------|----------------------------------------------------|
 | 1  | Port par défaut ssh            | Très élevée | Critique | Très élevée          | Modification du port SSH (changer 22 en 53822) | 
@@ -53,16 +53,13 @@ __VPS__
 | 5  | Aucun pare-feu | Très élevée | Critique | Très élevée | Activation et configuration de ufw (firewall) |
 | 6  | DNS - ID Spoofing | Elevée | Elevée | Elevée | Installation et configuration de DNSSEC |
 | 7  | DNS - DNS Tunneling | Elevée | Elevée | Elevée | Installation et configuration de DNSSEC |
-| 8-10  | Mail - Pas de certificat TLS,  Relais ouvert, Utilisation de SMTP au lieu de SMTPS | Elevée | Elevée | Elevée | Installation de certificats OPENSSL et Let's Encrypt pour utilisation de SMTPS au lieu de SMTP |
+| 8-10  | Mail - Pas de certificat TLS,  Relais ouvert, Utilisation de SMTP au lieu de SMTPS | Elevée | Elevée | Elevée | Installation de certificats OPENSSL et Let's Encrypt pour utilisation de SMTPS au lieu de SMTP, Implémentation de DKIM/DMARC/SPF |
 | 11 | Mail - Saturation de la file/Flood SMTP | x | x | x |  |
-| 12 | Serveur Web - Utilisation de HTTP  | x | x | x |  |
+| 12 | Serveur Web - Utilisation de HTTP  | Élevée      | Fort   | Critique             | Implémentation de HTTPS                           |
 | 13 | Serveur Web - Pas de logs | x | x | x |  |
 | 14 | DB - Mot de passe par défaut | x | x | x |  |
 | 16 | VPS/Docker - Pas de DMZ    | x | x | x |  |
-| 17 | Données envoyées en clair (HTTP) | Élevée      | Fort   | Critique             | Implémentation de HTTPS                           |
-| 18 | Spam depuis le service mail | Élevée | Fort | Critique | Implémentation de DKIM/DMARC/SPF |
-| 19 | Crash d'un conteneur           | Faible      | Fort   | Élevé                | `restart: unless-stopped` dans le `docker-compose` |
-| 20 | Perte de données du VPS        | Faible      | Fort   | Critique             | Backups réguliers dans GitHub                      |
+| 17 | Crash d'un conteneur           | Faible      | Fort   | Élevé                | `restart: unless-stopped` dans le `docker-compose` |
 
 4) **Contre-mesures**
 
