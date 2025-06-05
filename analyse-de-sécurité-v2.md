@@ -30,57 +30,17 @@ __VPS__
 | 3  | système non mis a jour | Risque de faille de sécurité | Utilisation d'une faille pour prendre le contrôle d'un asset |
 | 4  | Aucun backup et logging | - | Aucune moyen de savoir ce qui s'est passé en cas de problème |
 | 5  | Aucun pare-feu | tous les services du serveur peuvent être accéder depuis l'extérieur | un cybercriminel pourrait utiliser une faille ou un service non sécurisé pour compromettre le système |
- 
- 
-__DNS__
-
-| # | Confidentialité | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  | ID Spoofing      | menace |
-| 2  | DNS Tunneling | menace |
-
-| # | Intégrité | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  | Cache Poisoning  | menace |
-| 2  | Pas de DNSSEC | vulnérabilité |
-
-| # | Disponibilité  | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  | Déni de service      | menace |
-| 2  | Récursivité DNS activée | vulnérabilité |
-| 3  | Pas de Chiffrement DNS  | vulnérabilité |
-
-
-__MAIL__
-
-| # | Confidentialité | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  | Interception des mails sans TLS | vulnerabilité |
-| 2  | Relais ouvert | vulnerabilité |
-
-| # | Intégrité | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  | Modification des contenus | vulnerabilité |
-| 2  | Spoofing | vulnerabilité |
-
-| # | Disponibilité  | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  | Saturation de la file | vulnerabilité |
-| 2  | Flood SMTP | menace |
-  
- 
-__WEB__ avec PHP et DB
-
-| # | Confidentialité | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  |       Utilisation de HTTP      | menace |
-| 2  | Pas de TLS | vulnérabilité |
-| 3  | Pas de logs | vulnérabilité |
-
-| # | Intégrité | Vulnérabilités et menaces |
-|----|--------------------------|-------|
-| 1  | DB non sécurisé      | vulnérabilité  |
-| 2  | Pas de chaine de confiance |  vulnérabilité |
+| 6  | DNS | ID Spoofing      | - Empoisonnement du cache par un cybercriminel qui envoie de fausse réponse (Cache Poisoning)
+- Une attaque DDOS par amplification pour inonder le serveur de requêtes |
+| 7  | DNS | DNS Tunneling | Utilisation du DNS pour exfiltrer des données et passer outre le pare-feu |
+| 8  | Mail | Pas de certificat TLS | Un cybercriminel peut intercepter les mails |
+| 9  | Mail | Relais ouvert | Utilisation de notre serveur mail pour envoyer de faux mails, spam (risque de blocage de notre serveur)|
+| 10 | Mail | Utilisation de SMTP au lieu de SMTPS | Interception des identifiants, modification du contenu des mails, ... |
+| 11 | Mail | Saturation de la file/Flood SMTP | Saturation du serveur mail et blocage du traitement des mails légitimes |
+| 12 | Serveur Web | Utilisation de HTTP | Site non sécurisé, tout passe en clair sur le réseau|
+| 13 | Serveur Web | Pas de logs | Impossibilité d'analyser ce qui s'est passé en cas de problème ou d'attaque sur le serveur |
+| 14 | Serveur Web | Pas de chaine de confiance | vulnérabilité |
+| 15 | DB | Mot de passe par défaut | Tout le monde pouvait se connecter à la base de données  |
 | 3  | service non mis a jour | vulnérabilité |
 
 | # | Disponibilité  | Vulnérabilités et menaces |
