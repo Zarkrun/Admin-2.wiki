@@ -141,7 +141,7 @@ Le RTO représente le temps maximal durant lequel un service peut rester indispo
 
    - Le service de messagerie est important pour la communication, mais peut tolérer une latence modérée. La reprise est estimée à moins de 4 à 6 heures, les messages étant généralement mis en file d’attente côté expéditeur.
 
-   - Le serveur DNS, indispensable à la résolution de noms, doit être opérationnel en moins de 4 heures, car son indisponibilité affecterait tous les autres services.
+   - Le serveur DNS, indispensable à la résolution de noms, doit être opérationnel en moins de 2 heures, car son indisponibilité affecterait tous les autres services.
 
    - L’accès au VPS (SSH) est prioritaire pour toute opération de dépannage. Le RTO pour ce service est de moins de 2 heures.
 
@@ -153,7 +153,7 @@ Le RPO définit la quantité de données qu’il est acceptable de perdre en cas
 
    - Pour la base de données, dont les données sont sensibles et évolutives, un RPO de 1 heure est fixé. Cela impose des sauvegardes fréquentes.
 
-   - Pour le système de messagerie, un RPO de 4 heures est acceptable. Les systèmes de messagerie réessaient automatiquement les livraisons pendant un certain temps, limitant ainsi le risque de perte.
+   - Pour le système de messagerie, un RPO de 2 heures est tolérable.  Au delà, le nombre de messages perdus sera trop important et risque de frustré les clients.
 
    - Les fichiers web (code source, pages, ressources statiques) changent peu fréquemment. Une sauvegarde quotidienne suffit, avec un RPO de 24 heures.
 
