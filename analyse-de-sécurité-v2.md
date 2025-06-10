@@ -56,22 +56,23 @@ _Le service web représente une surface d’attaque importante, car il est acces
 
 ## 3) **Analyse des risques**
 
-| #   | Menace                                      | Probabilité   | Impact    | Estimation du risque | Contre-mesure                                                                                      |
-|-----|---------------------------------------------|---------------|-----------|---------------------|--------------------------------------------------------------------------------------------------|
-| 1   | Port par défaut ssh                          | Très élevée   | Critique  | Très élevée         | Modification du port SSH (changer 22 en 53822)                                                   |
-| 2   | Login avec root                             | Élevée        | Critique  | Élevée              | Update de la config SSH pour interdire le login root                                             |
-| 3   | Système non mis à jour                       | Élevée        | Modérée   | Modérée             | Mise à jour régulière du système (`apt update && apt upgrade`)                                   |
-| 4   | Aucun backup et logging                      | Modérée       | Modérée   | Modérée             | Mise en place d'un backup externe des données (ex: GitHub, stockage cloud sécurisé)              |
-| 5   | Aucun pare-feu                              | Très élevée   | Critique  | Très élevée         | Activation et configuration de UFW (firewall)                                                   |
-| 6   | DNS - ID Spoofing                           | Élevée        | Élevée    | Élevée              | Installation et configuration de DNSSEC                                                         |
-| 7   | DNS - DNS Tunneling                         | Élevée        | Élevée    | Élevée              | Installation et configuration de DNSSEC                                                         |
-| 8-10| Mail - Pas de certificat TLS, Relais ouvert, Utilisation de SMTP au lieu de SMTPS | Élevée        | Élevée    | Élevée              | Installation de certificats SSL/TLS (Let's Encrypt), implémentation DKIM/DMARC/SPF               |
-| 11  | Mail - Saturation de la file / Flood SMTP  | Moyenne       | Élevée    | Élevée              | Mise en place de limites de connexion, filtrage anti-spam, surveillance des logs                  |
-| 12  | Serveur Web - Utilisation de HTTP           | Élevée        | Fort      | Critique            | Implémentation de HTTPS via certificat SSL/TLS                                                  |
-| 13  | Serveur Web - Pas de logs                   | Moyenne       | Modéré    | Modéré              | Activation des logs d’accès et d’erreur          |
-| 14  | DB - Mot de passe par défaut                 | Moyenne       | Élevée    | Élevée              | Changement obligatoire des mots de passe par défaut, mise en place d’une politique de mots de passe sécurisés |
-| 16  | VPS/Docker - Pas de DMZ                      | Moyenne       | Élevée    | Élevée              | Mise en place d’une DMZ, segmentation réseau entre services                                       |
-| 17  | Crash d'un conteneur                         | Faible        | Fort      | Élevé               | Configuration `restart: unless-stopped` dans `docker-compose`            |
+| #  | Menace                                             | Vulnérabilité                                               | Probabilité   | Impact    | Estimation du risque | Contre-mesure                                                                                      |
+|----|----------------------------------------------------|--------------------------------------------------------------|---------------|-----------|----------------------|------------------------------------------------------------------------------------------------------|
+| 1  | Scan automatisé des ports SSH                      | Utilisation du port SSH par défaut (22)                      | Très élevée   | Critique  | Très élevée           | Modifier le port SSH (ex. 53822), limiter avec pare-feu, activer fail2ban                          |
+| 2  | Brute-force SSH                                     | Connexion SSH autorisée en root                              | Élevée        | Critique  | Élevée                | Désactiver login root, activer l’authentification par clé                                           |
+| 3  | Exploitation de failles connues                    | Système non mis à jour                                       | Élevée        | Modérée   | Modérée               | Mises à jour régulières (`apt update && apt upgrade`)                                               |
+| 4  | Perte de données ou d’audit                        | Absence de sauvegarde et de logs                             | Modérée       | Modérée   | Modérée               | Mise en place de sauvegardes externes et d’un système de journalisation                             |
+| 5  | Intrusion réseau non autorisée                     | Aucun pare-feu en place                                      | Très élevée   | Critique  | Très élevée           | Activer et configurer un pare-feu comme UFW                                                         |
+| 6  | Usurpation de réponse DNS                          | Absence de vérification d’intégrité DNS                      | Élevée        | Élevée    | Élevée                | Implémenter DNSSEC                                                                                  |
+| 7  | Exfiltration ou contournement de filtrage réseau   | DNS Tunneling non détecté                                    | Élevée        | Élevée    | Élevée                | Détection d’anomalies DNS, filtrage DNS strict                                                      |
+| 8  | Interception ou usage abusif des emails            | Pas de TLS, relais ouvert, SMTP non sécurisé                 | Élevée        | Élevée    | Élevée                | TLS (Let's Encrypt), bloquer le relais ouvert, configurer SPF/DKIM/DMARC                            |
+| 9  | Saturation du service mail (attaque SMTP Flood)    | Absence de limitation de file d’attente ou filtrage          | Moyenne       | Élevée    | Élevée                | Limites de connexions, filtrage anti-spam, analyse des logs                                         |
+| 10 | Interception de données Web                        | Utilisation du protocole HTTP                                | Élevée        | Fort      | Critique              | Redirection vers HTTPS, certificat SSL/TLS                                                          |
+| 11 | Impossibilité de détecter une compromission        | Pas de logs sur le serveur Web                               | Moyenne       | Modéré    | Modéré                | Activer et stocker les logs d’accès et d’erreur                                                     |
+| 12 | Compromission de base de données                   | Mots de passe par défaut                                     | Moyenne       | Élevée    | Élevée                | Modifier les mots de passe par défaut, appliquer une politique de mot de passe                     |
+| 13 | Propagation d'une attaque dans le réseau interne   | Pas de DMZ ou de segmentation réseau                         | Moyenne       | Élevée    | Élevée                | Mise en place d’une DMZ, cloisonnement réseau Docker/VPS                                            |
+| 14 | Perte de service après plantage                    | Conteneur non configuré pour redémarrer                      | Faible        | Fort      | Élevé                 | Configuration `restart: unless-stopped` ou `always` dans `docker-compose.yml`                      |
+
 
 
 ## 4) **Contre-mesures**
