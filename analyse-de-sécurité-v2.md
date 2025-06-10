@@ -214,9 +214,20 @@ Ces délais sont alignés avec les exigences de disponibilité des services et l
 
 - Les configurations système et les zones DNS évoluent rarement. Un RPO de 24 heures est également suffisant pour garantir une reprise stable et cohérente.
 
-### _**Amélioration :**_
+### _Réaction d'une attaque_
 
+_Nous n'avons pas encore d'outils de surveillance en temps réel mais quand un incident intervient voici une marche a suivre :_ 
+- _Analyse des logs systèmes et applicatifs,_
+- _Identification du service affecté et de la cause probable (erreur logicielle, attaque, surcharge…)._
 
+_Ensuite on notifie le problème aux administrateurs du site qui vont communiquer les problèmes aux personnes compétentes dans ce domaine._
+
+_Voici une marche a suivre pour régler temporairement un problème :_
+
+- _Arrêt temporaire du service affecté,_
+- _Blocage réseau si attaque (via UFW ou filtrage DNS),_
+- _Activation d’une configuration de secours si nécessaire._
+ 
 
 --------
 Groupe  L1-10 Lamand Gaylor, Gavage Arthur
