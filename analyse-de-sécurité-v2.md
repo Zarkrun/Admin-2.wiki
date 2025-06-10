@@ -227,6 +227,11 @@ _Voici une marche a suivre pour régler temporairement un problème :_
 - _Arrêt temporaire du service affecté,_
 - _Blocage réseau si attaque (via UFW ou filtrage DNS),_
 - _Activation d’une configuration de secours si nécessaire._
+
+_Si le problème est trop important les VPS sont remis à zéro et doivent être reconfigurés._
+
+- _Si un script à été écrit le setup initiale du vps sera très court et dans le cas contraire il faut compter 30 minutes par vps._
+- _Puis il faut cloner le repo et démarrer les dockers._
  
 
 --------
