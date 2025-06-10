@@ -76,14 +76,15 @@ Le serveur de messagerie, enfin, présente plusieurs risques spécifiques. En l�
 
 **VPS**
 
-Mise à jour régulière du système d’exploitation
-Pour corriger les vulnérabilités connues et renforcer la stabilité du système.
-
 Modification du port SSH (autre que 22)
 Pour réduire les tentatives de scan automatisé et les attaques par force brute.
 
 Création d’un utilisateur à privilèges restreints
 Pour éviter l’utilisation d’un compte trop puissant et limiter les dégâts en cas de compromission.
+
+
+Mise à jour régulière du système d’exploitation
+Pour corriger les vulnérabilités connues et renforcer la stabilité du système.
 
 Désactivation de l’accès SSH pour root
 Pour interdire toute connexion directe au compte administrateur, réduisant ainsi les risques de prise de contrôle.
@@ -91,11 +92,11 @@ Pour interdire toute connexion directe au compte administrateur, réduisant ains
 Configuration d’un pare-feu avec UFW
 Pour restreindre les connexions réseau aux seuls ports nécessaires au bon fonctionnement du service.
 
-Installation de Fail2ban
-Pour bloquer automatiquement les adresses IP qui effectuent des tentatives de connexion infructueuses répétées, en particulier sur SSH.
-
 Mise en place de sauvegardes régulières
 Pour assurer la récupération rapide en cas de perte de données ou d’incident système.
+
+Installation de Fail2ban
+Pour bloquer automatiquement les adresses IP qui effectuent des tentatives de connexion infructueuses répétées, en particulier sur SSH.
 
 **DNS**
 
