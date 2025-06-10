@@ -1,7 +1,7 @@
 Voici un schéma de notre configuration actuelle : 
 
 
-![image](https://github.com/user-attachments/assets/7912923b-130b-43ac-a764-517edcd2479a)
+![image](https://github.com/user-attachments/assets/11ec2494-888d-409d-a719-c7e7f7ed15f4)
 
 
 VPS ouvert sur le port 53822 protéger par un parefeu ufw qui gèrent nos port ouverts (80,443,993,...)
