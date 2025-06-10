@@ -4,19 +4,19 @@ Voici un schéma de notre configuration actuelle :
 ![image](https://github.com/user-attachments/assets/7912923b-130b-43ac-a764-517edcd2479a)
 
 
-VPS ouvert sur le port 53822 protéger par un parefeu ufw qui gèrent nos port ouverts (80,443,993,...)
+_VPS ouvert sur le port 53822 protéger par un parefeu ufw qui gèrent nos port ouverts (80,443,993,...)_
 
-DNS : Docker DNS utilisant le port 53 (DNS) avec comme ip 172.23.0.2
+_DNS : Docker DNS utilisant le port 53 (DNS) avec comme ip 172.23.0.2_
 
-PHP : Docker PHP avec comme ip 172.19.0.3 pour la dmz_net et ip 172.18.0.2 pour la dmz_db
+_PHP : Docker PHP avec comme ip 172.19.0.3 pour la dmz_net et ip 172.18.0.2 pour la dmz_db_
 
-DB : Docker MariaDB avec comme ip 172.18.0.2
+_DB : Docker MariaDB avec comme ip 172.18.0.2_
 
-Web : Docker nginx utilisant les ports 80 (HTTP) et 443 (HTTPS) avec comme ip 172.18.0.3
+_Web : Docker nginx utilisant les ports 80 (HTTP) et 443 (HTTPS) avec comme ip 172.18.0.3_
 
-Mail : Docker Mail utilisant le port 465 (SMTPS) et 993 (IMAPS)
+_Mail : Docker Mail utilisant le port 465 (SMTPS) et 993 (IMAPS)_
 
-DMZ : On utilise 2 DMZ, une dmz_net utilisés par le docker web et le docker PHP avec comme port 9000 et une dmz_db utilisés par le docker MariaDB et le docker PHP avec comme port 3306
+_DMZ : On utilise 2 DMZ, une dmz_net utilisés par le docker web et le docker PHP avec comme port 9000 et une dmz_db utilisés par le docker MariaDB et le docker PHP avec comme port 3306_
 
 
 ## 1) **Identification des biens**
