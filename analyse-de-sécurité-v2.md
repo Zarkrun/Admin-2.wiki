@@ -34,6 +34,8 @@ Le service DNS constitue également un point d’entrée pour des attaques. Il p
 _**Absence de chiffrement TLS :**_
 Le serveur de messagerie, enfin, présente plusieurs risques spécifiques. En l’absence de chiffrement TLS, les courriels peuvent être interceptés durant leur transmission. Une mauvaise configuration en relais ouvert permettrait à un tiers d’utiliser notre serveur pour envoyer du spam ou des messages malveillants. L’utilisation du protocole SMTP non sécurisé, au lieu de SMTPS, expose les identifiants d’utilisateurs à l’interception. Enfin, une attaque par flood SMTP peut saturer les files d’attente, provoquant des retards ou des pertes dans la réception de courriels légitimes.
 
+_**Service Web :**_
+_Le service web représente une surface d’attaque importante, car il est accessible publiquement. L’utilisation du protocole HTTP sans chiffrement expose les échanges entre utilisateurs et serveur à l’interception ou à la modification par un attaquant. De plus, si les composants du site ne sont pas régulièrement mis à jour, des vulnérabilités connues peuvent être exploitées pour compromettre le système._
 
 ## 3) **Analyse des risques**
 
