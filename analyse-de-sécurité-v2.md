@@ -1,6 +1,23 @@
 Voici un schéma de notre configuration actuelle : 
 
-![schemav2](https://github.com/user-attachments/assets/b94393f8-55f3-4893-b1cf-2f3db112b9e0)
+
+![image](https://github.com/user-attachments/assets/7912923b-130b-43ac-a764-517edcd2479a)
+
+
+VPS ouvert sur le port 53822 protéger par un parefeu ufw qui gèrent nos port ouverts (80,443,993,...)
+
+DNS : Docker DNS utilisant le port 53 (DNS) avec comme ip 172.23.0.2
+
+PHP : Docker PHP avec comme ip 172.19.0.3 pour la dmz_net et ip 172.18.0.2 pour la dmz_db
+
+DB : Docker MariaDB avec comme ip 172.18.0.2
+
+Web : Docker nginx utilisant les ports 80 (HTTP) et 443 (HTTPS) avec comme ip 172.18.0.3
+
+Mail : Docker Mail utilisant le port 465 (SMTPS) et 993 (IMAPS)
+
+DMZ : On utilise 2 DMZ, une dmz_net utilisés par le docker web et le docker PHP avec comme port 9000 et une dmz_db utilisés par le docker MariaDB et le docker PHP avec comme port 3306
+
 
 ## 1) **Identification des biens**
 
