@@ -4,19 +4,19 @@ Voici un schéma de notre configuration actuelle :
 ![image](https://github.com/user-attachments/assets/7912923b-130b-43ac-a764-517edcd2479a)
 
 
-_VPS ouvert sur le port 53822 protéger par un parefeu ufw qui gèrent nos port ouverts (80,443,993,...)_
+VPS ouvert sur le port 53822 protéger par un parefeu ufw qui gèrent nos port ouverts (80,443,993,...)
 
-_DNS : Docker DNS utilisant le port 53 (DNS) avec comme ip 172.23.0.2_
+DNS : Docker DNS utilisant le port 53 (DNS) avec comme ip 172.23.0.2
 
-_PHP : Docker PHP avec comme ip 172.19.0.3 pour la dmz_net et ip 172.18.0.2 pour la dmz_db_
+PHP : Docker PHP avec comme ip 172.19.0.3 pour la dmz_net et ip 172.18.0.2 pour la dmz_db
 
-_DB : Docker MariaDB avec comme ip 172.18.0.2_
+DB : Docker MariaDB avec comme ip 172.18.0.2
 
-_Web : Docker nginx utilisant les ports 80 (HTTP) et 443 (HTTPS) avec comme ip 172.18.0.3_
+Web : Docker nginx utilisant les ports 80 (HTTP) et 443 (HTTPS) avec comme ip 172.18.0.3
 
-_Mail : Docker Mail utilisant le port 465 (SMTPS) et 993 (IMAPS)_
+Mail : Docker Mail utilisant le port 465 (SMTPS) et 993 (IMAPS)
 
-_DMZ : On utilise 2 DMZ, une dmz_net utilisés par le docker web et le docker PHP avec comme port 9000 et une dmz_db utilisés par le docker MariaDB et le docker PHP avec comme port 3306_
+DMZ : On utilise 2 DMZ, une dmz_net utilisés par le docker web et le docker PHP avec comme port 9000 et une dmz_db utilisés par le docker MariaDB et le docker PHP avec comme port 3306
 
 
 ## 1) **Identification des biens**
@@ -82,104 +82,104 @@ Voir risques #1, #2, #3, #4, #5
 
 - Modification du port SSH (autre que 22)  
   Pour réduire les tentatives de scan automatisé et les attaques par force brute.  
-  _→ Risque #1_
+  _→ Risque #1_ :ok: 
 
 - Création d’un utilisateur à privilèges restreints  
   Pour éviter l’utilisation d’un compte trop puissant et limiter les dégâts en cas de compromission.  
-  _→ Risque #2_
+  _→ Risque #2_ :ok: 
 
 - Mise à jour régulière du système d’exploitation  
   Pour corriger les vulnérabilités connues et renforcer la stabilité du système.  
-  _→ Risque #3_
+  _→ Risque #3_ :ok: 
 
 - Désactivation de l’accès SSH pour root  
   Pour interdire toute connexion directe au compte administrateur, réduisant ainsi les risques de prise de contrôle.  
-  _→ Risque #2_
+  _→ Risque #2_ :ok: 
 
 - Configuration d’un pare-feu avec UFW  
   Pour restreindre les connexions réseau aux seuls ports nécessaires au bon fonctionnement du service.  
-  _→ Risque #5_
+  _→ Risque #5_ :ok: 
 
 - Mise en place de sauvegardes régulières  
   Pour assurer la récupération rapide en cas de perte de données ou d’incident système.  
-  _→ Risque #4_
+  _→ Risque #4_ :x: elle est manuelle
 
 - Installation de Fail2ban  
   Pour bloquer automatiquement les adresses IP qui effectuent des tentatives de connexion infructueuses répétées, en particulier sur SSH.  
-  _→ Risque #1_
+  _→ Risque #1_ :ok: 
 
 **DNS**  
 Voir risques #6, #7
 
 - Activation de DNSSEC  
   Pour garantir l’authenticité des réponses DNS et empêcher l’empoisonnement de cache (DNS spoofing).  
-  _→ Risque #6, #7_
+  _→ Risque #6, #7_ :ok: 
 
 - Chaîne de confiance DNS  
   Pour s’assurer que chaque niveau de la hiérarchie DNS peut être vérifié de manière fiable.  
-  _→ Risque #6, #7_
+  _→ Risque #6, #7_ :ok: 
 
 - Délégation correcte de zone DNS  
   Pour éviter les redirections malveillantes en s’assurant que les serveurs autorisés sont bien déclarés.  
-  _→Risque #6, #7_
+  _→Risque #6, #7_ :ok: 
 
 **Mail**  
 Voir risques #8-11
 
 - TLS forcé pour les communications SMTP  
   Pour chiffrer les échanges de mails entre serveurs et éviter leur interception.  
-  _→ Risque #8-10_
+  _→ Risque #8-10_ :x: 
 
 - Mise en place des mécanismes SPF, DKIM et DMARC  
   Pour empêcher le spoofing (usurpation d’identité de l’expéditeur) et limiter le spam.  
-  _→ Risque #8-10_
+  _→ Risque #8-10_ :ok: 
 
 - Fermeture du relais SMTP ouvert  
   Pour empêcher que le serveur ne soit utilisé comme plateforme d’envoi de spam par des tiers.  
-  _→ Risque #8-10_
+  _→ Risque #8-10_ :ok: 
 
 - Utilisation de SMTPS au lieu de SMTP  
   Pour assurer une sécurisation systématique des échanges en utilisant un port dédié aux connexions chiffrées.  
-  _→ Risque #8-10_
+  _→ Risque #8-10_ :x: 
 
 - Mise en place de limites de connexion, filtrage anti-spam, surveillance des logs  
   Pour éviter la saturation de la file d’attente et limiter les attaques par flood SMTP.  
-  _→ Risque #11_
+  _→ Risque #11_ :x: 
 
 **Web (avec PHP et base de données)**  
 Voir risques #3, #4, #5, #12, #13, #14, #16, #17
 
 - Implémentation de HTTPS avec certificat Let’s Encrypt  
   Pour chiffrer les communications entre le client et le serveur web.  
-  _→ Risque #12_
+  _→ Risque #12_ :ok: 
 
 - Mise à jour régulière des services web (Apache, PHP, etc.)  
   Pour réduire les risques liés à des vulnérabilités connues.  
-  _→ Risque #3, #12_
+  _→ Risque #3, #12_ :x: 
 
 - Utilisation d’un utilisateur non privilégié pour la base de données  
   Pour limiter l’impact en cas de compromission de l’application web.  
-  _→ Risque #14, #16_
+  _→ Risque #14, #16_ :ok: 
 
 - Activation des logs pour la base de données et le serveur web  
   Pour assurer un suivi des activités, identifier les anomalies et permettre un audit de sécurité.  
-  _→ Risque #13_
+  _→ Risque #13_ :ok: 
 
 - Sauvegarde régulière de la base de données  
   Pour garantir la disponibilité et l’intégrité des données en cas d’incident.  
-  _→ Risque #4, #14_
+  _→ Risque #4, #14_ :x: 
 
 - Ouverture uniquement des ports nécessaires (HTTP/HTTPS)  
   Pour réduire la surface d’attaque en exposant uniquement les services indispensables.  
-  _→ Risque #5, #12_
+  _→ Risque #5, #12_ :ok: 
 
 - Isolation réseau via une DMZ  
   Pour contenir les attaques et éviter la propagation aux systèmes internes.  
-  _→ Risque #16_
+  _→ Risque #16_ :ok: 
 
 - Utilisation d’images Docker versionnées (éviter latest)  
   Pour assurer une meilleure traçabilité, éviter les mises à jour imprévues et conserver un environnement stable.  
-  _→ Risque #3, #17_
+  _→ Risque #3, #17_ :ok: 
 
 
 ## 4) **Planification de la gestion en cas d’attaque**
@@ -214,19 +214,9 @@ Ces délais sont alignés avec les exigences de disponibilité des services et l
 
 - Les configurations système et les zones DNS évoluent rarement. Un RPO de 24 heures est également suffisant pour garantir une reprise stable et cohérente.
 
-### Réaction d'une attaque
+### _**Amélioration :**_
 
-Nous n'avons pas encore d'outils de surveillance en temps réel mais quand un incident intervient voici une marche a suivre : 
-- Analyse des logs systèmes et applicatifs,
-- Identification du service affecté et de la cause probable (erreur logicielle, attaque, surcharge…).
 
-Ensuite on notifie le problème aux administrateurs du site qui vont communiquer les problèmes aux personnes compétentes dans ce domaine.
-
-Voici une marche a suivre pour régler temporairement un problème : 
-- Arrêt temporaire du service affecté,
-- Blocage réseau si attaque (via UFW ou filtrage DNS),
-- Activation d’une configuration de secours si nécessaire.
- 
 
 --------
 Groupe  L1-10 Lamand Gaylor, Gavage Arthur
